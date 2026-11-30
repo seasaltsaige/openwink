@@ -70,6 +70,7 @@ void read_input_on_boot() {
 
 void input_read_task(void* args) {
     int64_t last_press_time_us = 0;
+    int64_t prev_press_time_us = 0;
     // literally just using a 16 bit value so you cant overflow
     // 255 would already be hard, but... just in case i guess
     uint16_t press_counter = 0;
@@ -105,16 +106,24 @@ void input_read_task(void* args) {
             }
         } else {
             request_command_cancellation();
-            last_press_time_us = now_us;
             check_debounce = 0;
 
             if (now_us <= (DEBOUNCE_TIME_MS * 1000)) {
-                press_counter = 1;
-                debounce_occurred = 1;
-                BLE_LOGV(TAG, "Wakeup headlight-on pulse detected (count=%u, bypass=%u)", press_counter, input_state.headlight_bypass);
+                if (custom_enabled && input_state.headlight_bypass == BYPASS_ENABLED) {
+                    press_counter = 1;
+                    debounce_occurred = 1;
+                    last_press_time_us = now_us;
+                    BLE_LOGV(TAG, "Wakeup headlight-on pulse detected (count=%u, bypass=%u)", press_counter, input_state.headlight_bypass);
+                } else {
+                    press_counter = 0;
+                    debounce_occurred = 0;
+                    last_press_time_us = 0;
+                    BLE_LOGV(TAG, "Wakeup short pulse ignored (custom=%u, bypass=%u)", custom_enabled, input_state.headlight_bypass);
+                }
             } else {
                 press_counter = 2;
                 debounce_occurred = 0;
+                last_press_time_us = now_us;
                 BLE_LOGV(TAG, "Wakeup double-edge press confirmed %s (count=%u)", level == HIGH ? "HIGH" : "LOW", press_counter);
                 if (!custom_enabled) {
                     command_t cmd = (level == HIGH) ? COMMAND_BOTH_UP : COMMAND_BOTH_DOWN;
@@ -129,28 +138,37 @@ void input_read_task(void* args) {
     for (;;) {
         uint8_t level = gpio_get_level(BUTTON_INPUT);
         uint8_t custom_enabled = get_custom_button_status();
+        uint16_t seq_timeout_ms = custom_enabled ? get_custom_button_delay() : NON_CUSTOM_BUTTON_DELAY_MS;
         int64_t now_us = esp_timer_get_time();
 
         // Small pulse occurred
         if (check_debounce && (input_state.button_state != level) && (now_us - last_press_time_us) <= (DEBOUNCE_TIME_MS * 1000)) {
             input_state.button_state = level;
             check_debounce = 0;
-            debounce_occurred = 1;
-            press_counter++;
-            last_press_time_us = now_us;
-            notify_sleep_button_activity();
 
-            BLE_LOGV(TAG, "Headlight-on pulse detected (count=%u, bypass=%u)", press_counter, input_state.headlight_bypass);
-            request_command_cancellation();
+            if (custom_enabled && input_state.headlight_bypass == BYPASS_ENABLED) {
+                debounce_occurred = 1;
+                press_counter++;
+                last_press_time_us = now_us;
+                notify_sleep_button_activity();
+
+                BLE_LOGV(TAG, "Headlight-on pulse detected (count=%u, bypass=%u)", press_counter, input_state.headlight_bypass);
+                request_command_cancellation();
+            } else {
+                last_press_time_us = prev_press_time_us;
+                BLE_LOGV(TAG, "Short pulse/bounce ignored (custom=%u, bypass=%u)", custom_enabled, input_state.headlight_bypass);
+            }
         } else if (input_state.button_state != level) {
             if (check_debounce) {
                 press_counter++;
+                last_press_time_us = now_us;
                 if (!custom_enabled) {
                     command_t cmd = (input_state.button_state == HIGH) ? COMMAND_BOTH_UP : COMMAND_BOTH_DOWN;
                     BLE_LOGI(TAG, "OEM button -> %s", command_to_str((command_types_t)cmd));
                     xQueueSend(command_output_queue, &cmd, 0);
                 }
             }
+            prev_press_time_us = last_press_time_us;
             last_press_time_us = now_us;
             input_state.button_state = level;
             check_debounce = 1;
@@ -173,7 +191,7 @@ void input_read_task(void* args) {
                 BLE_LOGI(TAG, "OEM button -> %s", command_to_str((command_types_t)cmd));
                 xQueueSend(command_output_queue, &cmd, 0);
             }
-        } else if (!check_debounce && press_counter > 0 && (now_us - last_press_time_us) > ((int64_t)get_custom_button_delay() * 1000)) {
+        } else if (!check_debounce && press_counter > 0 && (now_us - last_press_time_us) > ((int64_t)seq_timeout_ms * 1000)) {
             if (press_counter == 12) {
                 // swap orientation
                 BLE_LOGI(TAG, "Button 12x special sequence triggered");
@@ -182,8 +200,10 @@ void input_read_task(void* args) {
                 xQueueReset(custom_command_queue_handle);
                 uint8_t next_orientation = (get_module_orientation() == ORIENTATION_DEFAULT) ? ORIENTATION_SWAPPED : ORIENTATION_DEFAULT;
                 set_module_orientation(next_orientation);
-                command_t cmd = COMMAND_LEFT_WINK;
-                xQueueSend(command_output_queue, &cmd, 0);
+                command_t sync_cmd = (input_state.button_state == HIGH) ? COMMAND_BOTH_UP : COMMAND_BOTH_DOWN;
+                command_t wink_cmd = COMMAND_LEFT_WINK;
+                xQueueSend(command_output_queue, &sync_cmd, 0);
+                xQueueSend(command_output_queue, &wink_cmd, 0);
                 press_counter = 0;
                 debounce_occurred = 0;
                 button_input_busy = 0;

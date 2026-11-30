@@ -203,12 +203,13 @@ void reset_module() {
     xQueueReset(command_output_queue);
     xQueueReset(custom_command_queue_handle);
 
-    const command_types_t confirm_seq[3] = {
+    const command_types_t confirm_seq[4] = {
+        (get_button_state() == HIGH) ? COMMAND_BOTH_UP : COMMAND_BOTH_DOWN,
         COMMAND_LEFT_WINK,
         COMMAND_RIGHT_WINK,
         COMMAND_BOTH_BLINK,
     };
-    for (uint8_t i = 0; i < 3; i++)
+    for (uint8_t i = 0; i < 4; i++)
         xQueueSend(command_output_queue, &confirm_seq[i], 0);
 
     reset_sleep_on_disconnect();

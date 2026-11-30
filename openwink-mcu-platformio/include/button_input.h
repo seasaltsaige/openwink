@@ -7,6 +7,7 @@
 
 #define BUTTON_INPUT GPIO_NUM_9
 #define DEBOUNCE_TIME_MS 35
+#define NON_CUSTOM_BUTTON_DELAY_MS 2000
 
 typedef enum BYPASS : uint8_t {
     BYPASS_DISABLED,

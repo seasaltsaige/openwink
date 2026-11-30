@@ -83,6 +83,12 @@
       "description": "Adds explicit Bluetooth pairing handshake confirmation to prevent false connection states and improve error feedback on mismatched or missing pairing keys. App update is required after installing this firmware update.",
       "required_app_version": "1.3.1",
       "required_firmware_version": "1.0.0"
+    },
+    {
+      "version": "1.0.7",
+      "description": "Fixes issue with 20x reset sequence being difficult to actuate while Custom Button Actions are disabled.",
+      "required_app_version": "1.3.1",
+      "required_firmware_version": "1.0.0"
     }
   ]
 }
