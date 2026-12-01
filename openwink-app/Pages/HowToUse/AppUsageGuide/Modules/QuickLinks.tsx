@@ -33,7 +33,7 @@ export function QuickLinks() {
               fontSize: 15,
             }}
           >
-            You are able to choose from up to seven pages. Pressing on the "eye" icon will hide or show the quick link, while the drag bars allow you to change the order the pages are displayed in.
+            You are able to choose from up to nine pages. Pressing on the "eye" icon will hide or show the quick link, while the drag bars allow you to change the order the pages are displayed in.
           </Text>
 
         </>

@@ -35,7 +35,7 @@ export function SleepyEye() {
               fontSize: 15,
             }}
           >
-            Navigate to "Settings" → "Module Settings" → "Sleepy Eye Settings"{"\n"}
+            Navigate to "Settings" → "Module Settings" → "Sleepy Eye Settings".{"\n"}
             From here, there are multiple ways to adjust the sleepy level.
           </Text>
 
@@ -56,7 +56,7 @@ export function SleepyEye() {
                 fontSize: 13,
               }}
             >
-              {"    "}• The primary being the ability to drag the headlights up and down to their desired position. This can be hard to get a precise position.
+              {"    "}• The primary method is dragging the headlights up and down to their desired position, though it can be hard to get a precise position.
             </Text>
 
 
@@ -69,7 +69,7 @@ export function SleepyEye() {
                 fontSize: 13,
               }}
             >
-              {"    "}• Additionally, if you are in need of more fine control, pressing on the up/down arrows will step one step at a time.
+              {"    "}• Additionally, if you are in need of finer control, pressing on the up/down arrows will step one step at a time.
             </Text>
 
 
@@ -82,7 +82,7 @@ export function SleepyEye() {
                 fontSize: 13,
               }}
             >
-              {"    "}• Finally, Course Adjust increase the size of a 'step' from 1% → 15%, allowing for faster adjustments.
+              {"    "}• Finally, Coarse Adjust increases the size of a 'step' from 1% → 15%, allowing for faster adjustments.
             </Text>
 
           </View>

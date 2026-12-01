@@ -109,7 +109,7 @@ export const CreatePresetModal = (props: ICreatePresetModalInterface) => {
             editable={props.startPresetName === undefined}
             onChangeText={(text) => setPresetName(text)}
             placeholderTextColor={colorTheme.disabledButtonColor}
-            placeholder="Enter preset name..."
+            placeholder="Enter profile name..."
             maxLength={15}
           />
 

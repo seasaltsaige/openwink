@@ -130,8 +130,8 @@ export function SystemProfiles() {
     if (pickerResult.canceled)
       return Toast.show({
         type: "info",
-        text1: "Import Cancelled",
-        text2: "Profile import was cancelled, no action taken."
+        text1: "Import Canceled",
+        text2: "Profile import was canceled. No action was taken."
       });
 
     let jsonData: Partial<Record<(keyof ExportSettingOptions) | "profileName", any>>;
@@ -252,114 +252,111 @@ export function SystemProfiles() {
 
 
         <ScrollView
-          contentContainerStyle={[
-            theme.infoContainer, {
-              flex: 1,
-            }]} style={{ width: "100%" }}>
-
-
+          style={{ width: "100%", flex: 1 }}
+          contentContainerStyle={{
+            width: "100%",
+            alignItems: "center",
+            rowGap: 15,
+            paddingTop: 10,
+            paddingBottom: 25,
+          }}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={{
-            flex: 1,
             width: "90%",
+            alignItems: "center",
+            rowGap: 15,
           }}>
-            <ScrollView
-              contentContainerStyle={{
-                alignItems: "center",
-                justifyContent: "center",
-                rowGap: 15,
-                marginTop: 10,
-                paddingBottom: 20,
-              }}
-            >
-              {
-
-                (presets.length > 0) ?
-                  filteredPresets.map((preset, index) => (
-                    <Fragment
-                      key={`${preset.name}-${preset.createdAt}`}
+            {
+              (presets.length > 0) ?
+                filteredPresets.map((preset) => (
+                  <Fragment
+                    key={`${preset.name}-${preset.createdAt}`}
+                  >
+                    <Pressable
+                      style={({ pressed }) => ({
+                        backgroundColor: pressed ? colorTheme.buttonColor : colorTheme.backgroundSecondaryColor,
+                        width: "100%",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        paddingLeft: 15,
+                        paddingRight: 10,
+                        height: 45,
+                        borderRadius: 7,
+                      })}
+                      onPress={() => setPresetToApply(preset.name)}
+                      onLongPress={() => { setProfileNameForEdit(preset.name); setConfirmationModalOpen(true); RNHapticFeedback.trigger("longPress", { ignoreAndroidSystemSettings: false }); }}
                     >
-                      {/* {preset.createdAt} */}
-                      <Pressable
-                        style={({ pressed }) => ({
-                          backgroundColor: pressed ? colorTheme.buttonColor : colorTheme.backgroundSecondaryColor,
-                          width: "100%",
-                          flexDirection: "row",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          paddingLeft: 15,
-                          paddingRight: 10,
-                          height: 45,
-                          borderRadius: 7,
-                        })}
-                        // onPress={() => { setConfigModalOpen(true); setProfileNameForEdit(preset.name); }}
-                        onPress={() => setPresetToApply(preset.name)}
-                        // 
-                        onLongPress={() => { setProfileNameForEdit(preset.name); setConfirmationModalOpen(true); RNHapticFeedback.trigger("longPress", { ignoreAndroidSystemSettings: false }); }}
-                      >
 
-                        <View style={{
-                          flexDirection: "row",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          columnGap: 8
-                        }}>
-                          <Text style={{
+                      <View style={{
+                        flex: 1,
+                        marginRight: 8,
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "flex-start",
+                        columnGap: 8
+                      }}>
+                        <Text
+                          numberOfLines={1}
+                          ellipsizeMode="tail"
+                          style={{
+                            flexShrink: 1,
                             color: colorTheme.textColor,
                             fontFamily: "IBMPlexSans_500Medium",
                             fontSize: 16,
-                          }}>
-                            {preset.name}
-                          </Text>
-                        </View>
+                          }}
+                        >
+                          {preset.name}
+                        </Text>
+                      </View>
 
-                        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", columnGap: 12 }}>
+                      <View style={{ flexShrink: 0, flexDirection: "row", alignItems: "center", justifyContent: "center", columnGap: 12 }}>
 
-                          <Text
-                            style={{
-                              color: `${colorTheme.disabledButtonColor}70`,
-                              fontSize: 12,
-                              fontFamily: "IBMPlexSans_500Medium"
-                            }}
-                          >
-                            Modified {new Date(preset.updatedAt).toLocaleDateString()}
-                          </Text>
+                        <Text
+                          style={{
+                            color: `${colorTheme.disabledButtonColor}70`,
+                            fontSize: 12,
+                            fontFamily: "IBMPlexSans_500Medium"
+                          }}
+                        >
+                          Modified {new Date(preset.updatedAt).toLocaleDateString()}
+                        </Text>
 
-                          <Pressable hitSlop={15} onPress={() => { setProfileNameForExport(preset.name); setExportOptionsOpen(true); }}>
-                            {({ pressed }) => (
-                              <IonIcons name="share-social-outline" color={pressed ? colorTheme.buttonColor : colorTheme.textColor} size={19} />
-                            )}
-                          </Pressable>
+                        <Pressable hitSlop={15} onPress={() => { setProfileNameForExport(preset.name); setExportOptionsOpen(true); }}>
+                          {({ pressed }) => (
+                            <IonIcons name="share-social-outline" color={pressed ? colorTheme.buttonColor : colorTheme.textColor} size={19} />
+                          )}
+                        </Pressable>
 
-                          <Pressable hitSlop={10} onPress={() => { setProfileNameForEdit(preset.name); setDeleteConfirmationOpen(true) }}>
-                            {({ pressed }) => (
-                              <IonIcons name="close" color={pressed ? colorTheme.buttonColor : colorTheme.textColor} size={22} />
-                            )}
-                          </Pressable>
-                        </View>
+                        <Pressable hitSlop={10} onPress={() => { setProfileNameForEdit(preset.name); setDeleteConfirmationOpen(true) }}>
+                          {({ pressed }) => (
+                            <IonIcons name="close" color={pressed ? colorTheme.buttonColor : colorTheme.textColor} size={22} />
+                          )}
+                        </Pressable>
+                      </View>
 
-                      </Pressable>
+                    </Pressable>
 
-                    </Fragment>
-                  ))
-                  : <Text style={{
-                    color: colorTheme.headerTextColor,
-                    fontFamily: "IBMPlexSans_500Medium",
-                    fontSize: 18,
-                    textAlign: "center",
+                  </Fragment>
+                ))
+                : <Text style={{
+                  color: colorTheme.headerTextColor,
+                  fontFamily: "IBMPlexSans_500Medium",
+                  fontSize: 18,
+                  textAlign: "center",
+                }}>
+                  No Profiles Created{"\n"}
+                  <Text style={{
+                    fontSize: 15,
+                    fontFamily: "IBMPlexSans_400Regular"
                   }}>
-                    No Profiles Created {"\n"}
-                    <Text style={{
-                      fontSize: 15,
-                      fontFamily: "IBMPlexSans_400Regular"
-                    }}>
-                      Create one above
-                    </Text>
+                    Create one above!
                   </Text>
-              }
-            </ScrollView>
+                </Text>
+            }
           </View>
-
-        </ScrollView >
+        </ScrollView>
 
       </View>
 
@@ -379,7 +376,7 @@ export function SystemProfiles() {
       <ConfirmationModal
         visible={importConfirmModalOpen}
         header="Are you sure?"
-        body={`The profile '${importProfileData?.profileName}' already exists, importing this profile will overwrite the old profile. Continue?`}
+        body={`The profile '${importProfileData?.profileName}' already exists. Importing this profile will overwrite the existing profile. Continue?`}
         cancelButton="Cancel"
         confirmButton="Confirm"
         onRequestClose={() => { setImportProfileData(null); setImportConfirmModalOpen(false); }}
@@ -388,7 +385,7 @@ export function SystemProfiles() {
 
 
       <ConfirmationModal
-        body={`Are you sure you want to delete profile '${profileNameForEdit}'? This can not be undone.`}
+        body={`Are you sure you want to delete the profile '${profileNameForEdit}'? This cannot be undone.`}
         header="Are you sure?"
         animationType="fade"
         cancelButton="Cancel"

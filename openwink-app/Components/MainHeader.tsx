@@ -7,7 +7,12 @@ export function MainHeader({ text }: { text: string }) {
 
   return (
     <View style={theme.headerContainer}>
-      <Text style={theme.headerText}>
+      <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.7}
+        style={theme.headerText}
+      >
         {text}
       </Text>
     </View>

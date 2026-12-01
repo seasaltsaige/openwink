@@ -1,9 +1,9 @@
 {
-  "version": "2.1.4",
-  "runtimeVersion": "2.1.0",
+  "version": "2.2.1",
+  "runtimeVersion": "2.2.1",
   "minFirmwareVersion": "1.0.6",
-  "description": "Improves Bluetooth pairing verification and adds detailed connection error hints.",
-  "iosStoreUrl": "https://github.com/seasaltsaige/openwink/releases/",
+  "description": "UI layout and scroll improvements, small-screen fixes, and copy updates.",
+  "iosStoreUrl": "https://apps.apple.com/app/id6841195534",
   "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink",
-  "createdAt": "2026-11-21T21:40:34.880Z"
+  "createdAt": "2026-11-30T23:14:00.000Z"
 }

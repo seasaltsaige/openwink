@@ -1,4 +1,4 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import IonIcons from "@expo/vector-icons/Ionicons";
 import { useRoute } from "@react-navigation/native";
 
@@ -28,25 +28,28 @@ export function AppTheme() {
         headerTextStyle={theme.settingsHeaderText}
       />
 
+      <ScrollView
+        style={{ width: "100%", flex: 1 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: "center",
+          justifyContent: "space-between",
+          rowGap: 24,
+          paddingBottom: 20,
+        }}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Example text/items */}
+        <View style={[theme.contentContainer, { rowGap: 10, marginTop: 10 }]}>
 
-      {/* Example text/items */}
-      <View style={[theme.contentContainer, { rowGap: 10, marginTop: 10, }]}>
+          <Text style={theme.subSettingHeaderText}>
+            Header Text
+          </Text>
+          <Text style={theme.text}>
+            This is an example of what header text, body text, and buttons will look like throughout the app with different themes applied.
+          </Text>
+        </View>
 
-        <Text style={theme.subSettingHeaderText}>
-          Header Text
-        </Text>
-        <Text style={theme.text}>
-          This is an example of what header text, body text, and buttons will look like throughout the app, with different themes applied.
-        </Text>
-      </View>
-
-      <View style={{
-        display: "flex",
-        flex: 1,
-        // flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between"
-      }}>
         <View style={theme.homeScreenButtonsContainer}>
           {
             ColorTheme.themeKeys.map((themeKey) =>
@@ -64,18 +67,18 @@ export function AppTheme() {
         </View>
 
         <Pressable
-          style={({ pressed }) => [pressed ? theme.rangeSliderButtonsPressed : theme.rangeSliderButtons, { marginBottom: 15, paddingRight: 15, width: 185, justifyContent: "space-evenly", }]}
+          style={({ pressed }) => [pressed ? theme.rangeSliderButtonsPressed : theme.rangeSliderButtons, { marginBottom: 10, paddingRight: 15, width: 185, justifyContent: "space-evenly" }]}
           onPress={() => reset()}
         >
 
-          <IonIcons name="refresh-outline" color={colorTheme.headerTextColor} size={19} style={{ marginTop: 1, }} />
+          <IonIcons name="refresh-outline" color={colorTheme.headerTextColor} size={19} style={{ marginTop: 1 }} />
           <Text
             style={theme.rangeSliderButtonsText}
           >
-            Reset theme
+            Reset Theme
           </Text>
         </Pressable>
-      </View>
+      </ScrollView>
     </View>
   )
 }

@@ -20,28 +20,33 @@ export function HeaderWithBackButton({ pressAction, backText, headerText, header
   const navigation = useNavigation();
 
   return (
-    <View style={[theme.headerContainer, { columnGap: 20, alignItems: "center" }]}>
+    <View style={[theme.headerContainer, { columnGap: 10, alignItems: "center" }]}>
       <Pressable
-        style={theme.backButtonContainer}
+        style={[theme.backButtonContainer, { flexShrink: 0, maxWidth: "52%" }]}
         onPress={() => pressAction ? pressAction() : navigation.goBack()}
       >
         {
           ({ pressed }) => (
             <>
-              <IonIcons style={theme.backButtonContainerIcon} name="chevron-back-outline" color={pressed ? colorTheme.buttonColor : colorTheme.headerTextColor} size={23} />
+              <IonIcons style={theme.backButtonContainerIcon} name="chevron-back-outline" color={pressed ? colorTheme.buttonColor : colorTheme.headerTextColor} size={22} />
 
-              <Text style={pressed ? theme.backButtonContainerTextPressed : theme.backButtonContainerText}>
+              <Text
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+                style={[pressed ? theme.backButtonContainerTextPressed : theme.backButtonContainerText, { flexShrink: 1 }]}
+              >
                 {backText}
               </Text>
               {
                 deviceStatus ? (
                   isConnected ? (
-                    <IonIcons style={theme.backButtonContainerIcon} name="wifi-outline" color="#367024" size={21} />
+                    <IonIcons style={theme.backButtonContainerIcon} name="wifi-outline" color="#367024" size={20} />
                   ) : (
                     (isConnecting || isScanning) ?
                       <ActivityIndicator style={theme.backButtonContainerIcon} color={colorTheme.buttonColor} />
                       : (
-                        <IonIcons style={theme.backButtonContainerIcon} name="cloud-offline-outline" color="#b3b3b3" size={23} />
+                        <IonIcons style={theme.backButtonContainerIcon} name="cloud-offline-outline" color="#b3b3b3" size={21} />
                       )
                   )
                 ) : <></>
@@ -51,14 +56,18 @@ export function HeaderWithBackButton({ pressAction, backText, headerText, header
         }
       </Pressable>
 
-      <Text style={[
-        headerTextStyle ? headerTextStyle : theme.subSettingHeaderText,
-        {
-          flex: 1,
-          textAlign: "right",
-          maxWidth: "60%",
-        }
-      ]}>
+      <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.6}
+        style={[
+          headerTextStyle ? headerTextStyle : theme.subSettingHeaderText,
+          {
+            flex: 1,
+            textAlign: "right",
+          }
+        ]}
+      >
         {headerText}
       </Text>
     </View>

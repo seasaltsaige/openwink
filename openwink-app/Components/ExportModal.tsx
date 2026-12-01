@@ -44,7 +44,7 @@ const options: readonly {
       name: "Pairing Information",
       type: "pairing",
       defaultState: false,
-      tooltipText: "Pairing information will allow any phone who owns this confiruration to connect to your module. Share with caution."
+      tooltipText: "Pairing information will allow any phone with this configuration to connect to your module. Share with caution."
     },
     {
       name: "Custom Commands",

@@ -1,7 +1,7 @@
 import { useColorTheme } from "../../../hooks/useColorTheme";
 import { AuxSettingsModal, HeaderWithBackButton, SettingsToolbar, UnsavedChangesModal } from "../../../Components";
 import { useNavigation, useRoute } from "@react-navigation/native";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { useCallback, useEffect, useState } from "react";
 import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
 import { useBleCommand } from "../../../Providers/BleCommandProvider";
@@ -122,14 +122,23 @@ export function AuxButtons() {
 
   return (
     <>
-      <View style={[theme.container, { rowGap: 20 }]}>
+      <View style={[theme.container, { rowGap: 15 }]}>
         <HeaderWithBackButton
           backText={backHumanReadable}
           headerText="Auxiliary Buttons"
           deviceStatus
           pressAction={backWithSaveChanges}
         />
-        <View style={{ flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
+        <ScrollView
+          style={{ width: "100%", flex: 1 }}
+          contentContainerStyle={{
+            alignItems: "center",
+            rowGap: 16,
+            paddingBottom: 80,
+          }}
+          showsVerticalScrollIndicator={false}
+        >
+        <View style={{ width: "100%", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
 
           <View style={[theme.mainLongButtonPressableContainer, { backgroundColor: undefined, padding: 0 }]}>
 
@@ -143,7 +152,7 @@ export function AuxButtons() {
                 onClose={() => setAuxTooltipOpen(false)}
                 content={
                   <Text style={theme.tooltipContainerText}>
-                    Auxiliary Buttons are additional buttons that can be routed anywhere in the car, allowing quick access to commonly used actions. When enabled, the actions and behaviors programmed below will take affect. While disabled, auxiliary button actions will not function.
+                    Auxiliary Buttons are additional buttons that can be routed anywhere in the car, allowing quick access to commonly used actions. When enabled, the actions and behaviors programmed below will take effect. While disabled, auxiliary button actions will not function.
                   </Text>
                 }
                 closeOnBackgroundInteraction
@@ -392,6 +401,7 @@ export function AuxButtons() {
             </View>
           ))
         }
+        </ScrollView>
 
 
         <SettingsToolbar

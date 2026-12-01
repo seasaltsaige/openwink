@@ -50,7 +50,7 @@ export function CreateCustomCommands() {
           >
             1. Command name input.{"\n\n"}
             2. Add command components, customizing your preferred sequence.{"\n\n"}
-            3. Components are default commands, which can be edited or reordered, using the drag bars.{"\n\n"}
+            3. Components are default commands or delays, which can be edited or reordered using the drag bars.{"\n\n"}
           </Text>
 
           <CreateCustomCommandToolbarSVG />

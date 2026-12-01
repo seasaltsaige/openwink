@@ -335,7 +335,7 @@ export function DefaultCommands() {
         color: colorTheme.headerTextColor,
         marginTop: 20,
       }}>
-        Choose ready made actions
+        Choose ready-made actions
       </Text>
 
 

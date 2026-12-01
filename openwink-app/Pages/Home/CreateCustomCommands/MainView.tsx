@@ -82,6 +82,7 @@ export function MainView({ setModifyType, setEditCommandName }: IMainViewProps) 
 
       <View style={{
         width: "100%",
+        flex: 1,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -151,15 +152,22 @@ export function MainView({ setModifyType, setEditCommandName }: IMainViewProps) 
         </View>
 
         <View style={{
-          height: "88%"
+          flex: 1,
+          width: "100%",
         }}>
-          <ScrollView contentContainerStyle={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "flex-start",
-            rowGap: 14,
-          }}>
+          <ScrollView
+            style={{ width: "100%", flex: 1 }}
+            contentContainerStyle={{
+              width: "100%",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "flex-start",
+              rowGap: 14,
+              paddingBottom: 20,
+            }}
+            showsVerticalScrollIndicator={false}
+          >
             {
               filteredCommands.length > 0 ?
                 filteredCommands.map(command => (

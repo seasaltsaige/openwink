@@ -116,7 +116,7 @@ export const ApplyConfirmationModal = (props: IApplyConfirmationModal) => {
                 onClose={() => setApplyTooltipOpen(false)}
                 content={
                   <Text style={theme.tooltipContainerText}>
-                    If enabled, applying the settings profile will apply the Bluetooth pairing info stored in the profile. This is useful when switching between profiles used between different devices. If disabled, applying the settings profile will keep the current Bluetooth pairing info.
+                    If enabled, applying the settings profile will apply the Bluetooth pairing info stored in the profile. This is useful when switching between profiles for different modules. If disabled, applying the settings profile will keep the current Bluetooth pairing info.
                   </Text>
                 }
                 closeOnBackgroundInteraction

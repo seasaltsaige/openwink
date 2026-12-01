@@ -350,7 +350,7 @@ function createThemeStyles(themeColors: ThemeColors, insets: EdgeInsets) {
     settingsHeaderText: {
       fontSize: 30,
       color: themeColors.headerTextColor,
-      marginRight: 10,
+      marginRight: 4,
       fontFamily: "IBMPlexSans_700Bold"
     },
     headerText: {
@@ -449,19 +449,19 @@ function createThemeStyles(themeColors: ThemeColors, insets: EdgeInsets) {
       display: "flex",
       flexDirection: "row",
       alignItems: "center",
-      justifyContent: "center",
-      columnGap: 10,
+      justifyContent: "flex-start",
+      columnGap: 6,
       // height: "100%"
     },
     backButtonContainerText: {
       color: themeColors.headerTextColor,
       fontWeight: "500",
-      fontSize: 22,
+      fontSize: 20,
       fontFamily: "IBMPlexSans_500Medium",
     },
     backButtonContainerTextPressed: {
       color: themeColors.buttonColor,
-      fontSize: 22,
+      fontSize: 20,
       fontFamily: "IBMPlexSans_500Medium",
     },
     backButtonContainerIcon: { marginTop: 4 },
@@ -569,7 +569,7 @@ function createThemeStyles(themeColors: ThemeColors, insets: EdgeInsets) {
       fontFamily: "IBMPlexSans_700Bold",
       color: themeColors.headerTextColor,
       // width: "50%",
-      marginRight: 10,
+      marginRight: 4,
     },
     intervalInfoContainer: {
       backgroundColor: themeColors.backgroundPrimaryColor,

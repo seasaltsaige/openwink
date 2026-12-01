@@ -119,7 +119,7 @@ export function CustomCommands() {
         deviceStatus
       />
 
-      <View style={[theme.contentContainer, { height: "100%" }]}>
+      <View style={[theme.contentContainer, { flex: 1 }]}>
         <MiataHeadlights
           leftStatus={leftStatus}
           rightStatus={rightStatus}
@@ -206,13 +206,16 @@ export function CustomCommands() {
           </View>
         </View>
 
-        <View style={{ height: "80%", width: "100%" }}>
+        <View style={{ flex: 1, width: "100%" }}>
           <ScrollView
+            style={{ width: "100%", flex: 1 }}
             contentContainerStyle={{
               width: "100%",
               alignItems: "center",
               rowGap: 14,
+              paddingBottom: 20,
             }}
+            showsVerticalScrollIndicator={false}
           >
             {filteredCommands.length > 0 ?
               filteredCommands.map((command) => (

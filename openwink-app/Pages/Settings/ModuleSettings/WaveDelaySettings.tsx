@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import IonIcons from "@expo/vector-icons/Ionicons";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import RangeSlider from "react-native-sticky-range-slider";
@@ -112,10 +112,19 @@ export function WaveDelaySettings() {
         deviceStatus
       />
 
+      <ScrollView
+        style={{ width: "100%", flex: 1 }}
+        contentContainerStyle={{
+          alignItems: "center",
+          rowGap: 18,
+          paddingBottom: 80,
+        }}
+        showsVerticalScrollIndicator={false}
+      >
       <TooltipHeader
         tooltipContent={
           <Text style={theme.tooltipContainerText}>
-            Delay between when each headlight actuates in a wave animation. At 100% the animation waits for the first headlight to move completely before activating the second one. At 0%, it does not wait. (Acting similar to a “blink”)
+            Delay between when each headlight actuates in a wave animation. At 100%, the animation waits for the first headlight to move completely before activating the second one. At 0%, it does not wait (acting similar to a “blink”).
           </Text>
         }
         tooltipTitle="Delay Percentage"
@@ -225,6 +234,7 @@ export function WaveDelaySettings() {
           ))
         }
       </View>
+      </ScrollView>
 
 
       <SettingsToolbar

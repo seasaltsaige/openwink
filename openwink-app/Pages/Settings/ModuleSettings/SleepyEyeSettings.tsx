@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
-import { Text, View, Pressable } from "react-native";
+import { Text, View, Pressable, ScrollView } from "react-native";
 import IonIcons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useRoute } from "@react-navigation/native";
 import VerticalSlider from "rn-vertical-slider-matyno";
@@ -102,6 +102,16 @@ export function SleepyEyeSettings() {
         deviceStatus
       />
 
+      <ScrollView
+        style={{ width: "100%", flex: 1 }}
+        contentContainerStyle={{
+          alignItems: "center",
+          rowGap: 18,
+          paddingBottom: 80,
+        }}
+        scrollEnabled={!leftActive && !rightActive && tutorialWalkthroughIndex === -1}
+        showsVerticalScrollIndicator={false}
+      >
       <TooltipHeader
         parentControl={{
           setTooltipOpen: setPositionTooltipOpen,
@@ -111,7 +121,7 @@ export function SleepyEyeSettings() {
         tooltipContent={
           <>
             <Text style={theme.tooltipContainerText}>
-              Position of the headlights when module is in Sleepy Eye Mode, based from the headlight lowered state.{"\n"}
+              Position of the headlights when the module is in Sleepy Eye Mode, measured from the lowered headlight state.{"\n"}
               25% = ~25% raised{"\n"}
               75% = ~75% raised
             </Text>
@@ -176,6 +186,7 @@ export function SleepyEyeSettings() {
             }}
             onTouchStart={() => setLeftActive(!disabledStatus && tutorialWalkthroughIndex === -1)}
             onTouchEnd={() => { setLeftActive(false); }}
+            onTouchCancel={() => { setLeftActive(false); }}
           >
             <VerticalSlider
               value={leftRightSwapped ? headlightPosition["left"] : headlightPosition["right"]}
@@ -431,7 +442,7 @@ export function SleepyEyeSettings() {
                 <Text
                   style={theme.tooltipContainerText}
                 >
-                  Swipe up and down to drag the headlight into the desired Sleepy Eye position
+                  Swipe up and down to drag the headlight into the desired Sleepy Eye position.
                 </Text>
 
                 <View
@@ -537,6 +548,7 @@ export function SleepyEyeSettings() {
             }}
             onTouchStart={() => setRightActive(!disabledStatus && tutorialWalkthroughIndex === -1)}
             onTouchEnd={() => { setRightActive(false); }}
+            onTouchCancel={() => { setRightActive(false); }}
           >
             <VerticalSlider
               value={leftRightSwapped ? headlightPosition["right"] : headlightPosition["left"]}
@@ -850,6 +862,7 @@ export function SleepyEyeSettings() {
         }
 
       </View>
+      </ScrollView>
 
 
       <SettingsToolbar

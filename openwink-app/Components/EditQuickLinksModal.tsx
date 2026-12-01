@@ -229,6 +229,8 @@ export function EditQuickLinksModal({
           justifyContent: "space-between",
         }}>
           <View style={{
+            flex: 1,
+            marginRight: 8,
             flexDirection: "row",
             alignItems: "center",
             columnGap: 10,
@@ -245,24 +247,36 @@ export function EditQuickLinksModal({
               }
             </Pressable>
 
-            <View style={{ flexDirection: "row", alignItems: "center", columnGap: 7, }}>
-              <IonIcons style={{
-                // padding: 5,
-                height: 30,
-                width: 30,
-                textAlign: "center",
-                verticalAlign: "middle",
-                justifyContent: "center",
-                backgroundColor: `${colorTheme.disabledButtonColor}4D`,
-                borderRadius: 7,
-              }} name={item.icon!} size={19} color={colorTheme.textColor} />
+            <View style={{ flexDirection: "row", alignItems: "center", columnGap: 7, flexShrink: 1 }}>
+              <View
+                style={{
+                  height: 30,
+                  width: 30,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  backgroundColor: `${colorTheme.disabledButtonColor}4D`,
+                  borderRadius: 7,
+                }}
+              >
+                <IonIcons
+                  name={item.icon!}
+                  size={19}
+                  color={colorTheme.textColor}
+                />
+              </View>
               <View style={{
                 alignItems: "flex-start",
+                flexShrink: 1,
               }}>
-                <Text style={{
-                  color: colorTheme.textColor,
-                  fontFamily: "IBMPlexSans_500Medium"
-                }}>
+                <Text
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.8}
+                  style={{
+                    color: colorTheme.textColor,
+                    fontFamily: "IBMPlexSans_500Medium"
+                  }}
+                >
                   {item.title}
                 </Text>
                 <Text style={{

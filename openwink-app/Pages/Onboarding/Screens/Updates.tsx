@@ -115,7 +115,7 @@ export function Updates() {
               fontSize: 11,
               textAlign: "center"
             }}>
-              Do not disconnect while module update is in progress
+              Do not disconnect while a module update is in progress.
             </Text>
           </View>
         </View>

@@ -211,7 +211,7 @@ export function CustomButtonActionModal(props: CustomButtonActionModalProps) {
                       onClose={() => setMacroLoopTooltipOpen(false)}
                       content={
                         <Text style={theme.tooltipContainerText}>
-                          Macro Loop mode is useful for continuous operation at meets or in similar situations. If enabled, when the button action is executed, the macro will run continuously, until cancelled by an additional button press.{"\n\n"}
+                          Macro Loop mode is useful for continuous operation at meets or in similar situations. If enabled, when the button action is executed, the macro will run continuously until canceled by an additional button press.{"\n\n"}
                           Loop mode is only compatible with custom macros.
                         </Text>
                       }

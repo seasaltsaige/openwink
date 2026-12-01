@@ -39,7 +39,12 @@ export function TooltipHeader({
     >
 
       <View style={[theme.tooltipContainerView, { justifyContent: "center" }]}>
-        <Text style={[theme.tooltipText, titleStyle]}>
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+          style={[theme.tooltipText, { flexShrink: 1 }, titleStyle]}
+        >
           {tooltipTitle}
         </Text>
 

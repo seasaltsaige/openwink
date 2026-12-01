@@ -8,6 +8,7 @@ import { useBleMonitor } from "../Providers/BleMonitorProvider";
 import { ModalBlurBackground } from "./ModalBlurBackground";
 import { ERROR_TYPE, UPDATE_STATUS } from "../hooks/useUpdateManager";
 import { AppUpdateInfo } from "../helper/Handlers/App";
+import { ANDROID_STORE_URL, IOS_STORE_URL } from "../helper/Constants";
 import { FirmwareStore } from "../Storage";
 import { compareVersions, getRunningAppVersion } from "../helper/Functions";
 
@@ -60,11 +61,9 @@ export function AppUpdateModal({
     if (updateInfo.requiresStoreUpdate) {
       const storeUrl =
         Platform.OS === "ios"
-          ? updateInfo.iosStoreUrl
-          : updateInfo.androidStoreUrl;
-      await Linking.openURL(
-        storeUrl || "https://github.com/seasaltsaige/openwink/releases/"
-      );
+          ? updateInfo.iosStoreUrl || IOS_STORE_URL
+          : updateInfo.androidStoreUrl || ANDROID_STORE_URL;
+      await Linking.openURL(storeUrl);
       close(false);
       return;
     }
@@ -390,7 +389,7 @@ export function AppUpdateModal({
                       fontSize: 10,
                     }}
                   >
-                    The app will automatically restart once the update finishes
+                    The app will automatically restart once the update finishes.
                   </Text>
                 </View>
               </>

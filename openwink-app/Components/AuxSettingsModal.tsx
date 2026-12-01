@@ -291,7 +291,7 @@ export function AuxSettingsModal({
                       <TooltipHeader
                         tooltipContent={
                           <Text style={theme.tooltipContainerText}>
-                            Macro looping is only compatible with custom macros. When enabled, the custom macro will loop continuously until cancelled.
+                            Macro looping is only compatible with custom macros. When enabled, the custom macro will loop continuously until canceled.
                           </Text>
                         }
                         tooltipTitle="Macro Looping"

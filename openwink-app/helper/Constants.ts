@@ -123,7 +123,13 @@ export const UPDATE_SERVER_BASE =
   process.env.EXPO_PUBLIC_UPDATE_SERVER_BASE ??
   "https://update-server.netlify.app";
 
-export const PRIVACY_POLICY_URL = `${UPDATE_SERVER_BASE}/privacy`;
+export const PRIVACY_POLICY_URL =
+  process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL ??
+  "https://update-server.netlify.app/privacy";
+
+export const IOS_STORE_URL = "https://apps.apple.com/app/id6841195534";
+export const ANDROID_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink";
 
 export const UPDATE_URL =
   process.env.EXPO_PUBLIC_UPDATE_URL ??

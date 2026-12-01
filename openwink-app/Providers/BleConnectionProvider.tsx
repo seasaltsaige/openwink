@@ -1074,7 +1074,7 @@ export const BleConnectionProvider: React.FC<{ children: React.ReactNode }> = ({
             Toast.show({
               type: "info",
               text1: "Module Disconnected",
-              text2: "Successfully disconnected from Open Wink Module.",
+              text2: "Successfully disconnected from OpenWink Module.",
               visibilityTime: 3000,
             });
           }

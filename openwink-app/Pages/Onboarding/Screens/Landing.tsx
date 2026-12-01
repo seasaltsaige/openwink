@@ -243,7 +243,7 @@ export function Landing() {
         color: `${colorTheme.headerTextColor}B0`,
         marginBottom: 45,
       }}>
-        Your Miata can say more than hello. Design custom pop up headlight movements, change how they animate, and save them as gestures to use when the moment is right.
+        Your Miata can say more than hello. Design custom pop-up headlight movements, change how they animate, and save them as gestures to use when the moment is right.
       </Text>
     </View>
   )

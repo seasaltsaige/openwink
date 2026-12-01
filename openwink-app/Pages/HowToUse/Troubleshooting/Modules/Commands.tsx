@@ -8,7 +8,7 @@ export function Commands() {
   const { colorTheme } = useColorTheme();
   return (
     <AccordionDropdown
-      headerText="Commands not Executing"
+      headerText="Commands Not Executing"
       dropdown={
         <>
 
@@ -22,7 +22,7 @@ export function Commands() {
               fontSize: 14,
             }}
           >
-            1. Unplug connectors from the headlight motors and module, check connectors for corrosion or bent pins. If pins look normal, reconnect connectors, ensuring they are fully seated until you hear a "click".
+            1. Unplug connectors from the headlight motors and module and check the connectors for corrosion or bent pins. If pins look normal, reconnect connectors, ensuring they are fully seated until you hear a "click".
           </Text>
 
 
@@ -35,7 +35,7 @@ export function Commands() {
               fontSize: 14,
             }}
           >
-            2. Occasionally connection can timeout and not update on the app. Restarting the app, then reconnecting to the module usually fixes this issue.
+            2. Occasionally, the connection can time out and not update in the app. Restarting the app and reconnecting to the module usually fixes this issue.
           </Text>
 
           <Text

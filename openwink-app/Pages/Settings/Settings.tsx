@@ -1,4 +1,4 @@
-import { View } from "react-native"
+import { ScrollView, View } from "react-native"
 import { useNavigation, useRoute } from "@react-navigation/native";
 
 import { useColorTheme } from "../../hooks/useColorTheme";
@@ -16,24 +16,32 @@ export function Settings() {
     <View style={theme.tabContainer}>
       <MainHeader text="Settings" />
 
-      <View style={theme.homeScreenButtonsContainer}>
+      <ScrollView
+        style={{ width: "100%", flex: 1 }}
+        contentContainerStyle={{
+          alignItems: "center",
+          paddingBottom: 95,
+        }}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={theme.homeScreenButtonsContainer}>
 
-        {
-          SETTINGS_DATA.map((c, i) => (
-            <LongButton
-              //@ts-ignore
-              onPress={() => navigate.navigate(c.navigationName, { back: route.name })}
-              icons={{
-                names: [c.pageSymbol as any, "chevron-forward-outline"],
-                size: [25, 20],
-              }}
-              text={c.pageName}
-              key={c.pageName}
-            />
-          ))
-        }
-      </View>
-
+          {
+            SETTINGS_DATA.map((c, i) => (
+              <LongButton
+                //@ts-ignore
+                onPress={() => navigate.navigate(c.navigationName, { back: route.name })}
+                icons={{
+                  names: [c.pageSymbol as any, "chevron-forward-outline"],
+                  size: [25, 20],
+                }}
+                text={c.pageName}
+                key={c.pageName}
+              />
+            ))
+          }
+        </View>
+      </ScrollView>
 
       <AboutFooter />
 

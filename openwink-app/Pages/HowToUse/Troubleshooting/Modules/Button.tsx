@@ -6,7 +6,7 @@ export function Button() {
   const { colorTheme } = useColorTheme();
   return (
     <AccordionDropdown
-      headerText="Button Actions not Working"
+      headerText="Button Actions Not Working"
       dropdown={
         <>
           <Text
@@ -18,7 +18,7 @@ export function Button() {
               fontSize: 14,
             }}
           >
-            1. Unplug connectors from the headlight module, check connectors for corrosion or bent pins. If pins look normal, reconnect connectors, ensuring they are fully seated until you hear a "click".
+            1. Unplug connectors from the headlight module and check the connectors for corrosion or bent pins. If pins look normal, reconnect connectors, ensuring they are fully seated until you hear a "click".
           </Text>
 
           <Text

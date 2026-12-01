@@ -34,7 +34,7 @@ export function RunCustomCommand() {
               fontSize: 15,
             }}
           >
-            On this page, you will find your newly created command, and any other existing commands preset. To run the command, ensure you are connected to your wink module, then simply press on the play button. To stop a command early, press the new pause button.
+            On this page, you will find your newly created command and any other existing command presets. To run the command, ensure you are connected to your OpenWink Module, then simply press on the play button. To stop a command early, press the pause button.
           </Text>
 
           <RunCustomCommandSVG />

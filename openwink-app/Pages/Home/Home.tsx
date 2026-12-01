@@ -195,7 +195,11 @@ export function Home() {
 
         <MainHeader text="Home" />
 
-        <ScrollView contentContainerStyle={theme.contentContainer}>
+        <ScrollView
+          style={{ width: "100%", flex: 1 }}
+          contentContainerStyle={[theme.contentContainer, { paddingBottom: 20 }]}
+          showsVerticalScrollIndicator={false}
+        >
 
           {
             isConnected ? (
@@ -337,7 +341,7 @@ export function Home() {
               appUpdateError !== ERROR_TYPE.ERR_NONE ? (
                 appUpdateError === ERROR_TYPE.ERR_TIMEOUT ? (
                   <LongButton
-                    text="Failed to check for App updates"
+                    text="Failed to Check for App Updates"
                     onPress={() => checkAppUpdate()}
                     icons={{ names: [null, "alert-circle-outline"], size: [null, 18] }}
                   />
@@ -359,14 +363,11 @@ export function Home() {
                   text="Install App Update"
                 />
               ) : appUpdateStatus === UPDATE_STATUS.UP_TO_DATE ? (
-                <View style={theme.mainLongButtonPressableContainer}>
-                  <View style={theme.mainLongButtonPressableView}>
-                    <Text style={theme.mainLongButtonPressableText}>
-                      App is up to date
-                    </Text>
-                  </View>
-                  <IonIcons style={theme.mainLongButtonPressableIcon} size={18} name="checkmark-done-outline" color={colorTheme.textColor} />
-                </View>
+                <LongButton
+                  onPress={() => checkAppUpdate()}
+                  icons={{ names: [null, "checkmark-done-outline"], size: [null, 18] }}
+                  text="App Is Up to Date"
+                />
               ) : appUpdateStatus === UPDATE_STATUS.INSTALLING ? (
                 <View style={theme.mainLongButtonPressableContainer}>
                   <View style={theme.mainLongButtonPressableView}>
@@ -389,7 +390,7 @@ export function Home() {
                 <LongButton
                   onPress={() => checkAppUpdate()}
                   icons={{ names: [null, "repeat-outline"], size: [null, 20] }}
-                  text="Check for App update"
+                  text="Check for App Update"
                 />
               )
             }
@@ -400,7 +401,7 @@ export function Home() {
                 error === ERROR_TYPE.ERR_TIMEOUT ? (
                   // Specific case for timeout during fetch
                   <LongButton
-                    text="Failed to check for Module updates"
+                    text="Failed to Check for Module Updates"
                     onPress={() => { if (device !== null) fetchModuleUpdate() }}
                     icons={{ names: [null, "alert-circle-outline"], size: [null, 18] }}
                   />
@@ -419,7 +420,7 @@ export function Home() {
                 <View style={theme.mainLongButtonPressableContainer}>
                   <View style={theme.mainLongButtonPressableView}>
                     <Text style={theme.mainLongButtonPressableText}>
-                      Connect to Wink Module for updates
+                      Connect to Wink Module for Updates
                     </Text>
                   </View>
                   <IonIcons style={theme.mainLongButtonPressableIcon} size={18} name="cloud-offline-outline" color={colorTheme.textColor} />
@@ -431,14 +432,11 @@ export function Home() {
                   text="Install Firmware Update"
                 />
               ) : updateStatus === UPDATE_STATUS.UP_TO_DATE ? (
-                <View style={theme.mainLongButtonPressableContainer}>
-                  <View style={theme.mainLongButtonPressableView}>
-                    <Text style={theme.mainLongButtonPressableText}>
-                      Module is up to date
-                    </Text>
-                  </View>
-                  <IonIcons style={theme.mainLongButtonPressableIcon} size={18} name="checkmark-done-outline" color={colorTheme.textColor} />
-                </View>
+                <LongButton
+                  onPress={() => checkUpdateAvailable()}
+                  icons={{ names: [null, "checkmark-done-outline"], size: [null, 18] }}
+                  text="Module Is Up to Date"
+                />
               ) : updateStatus === UPDATE_STATUS.INSTALLING ? (
                 <View style={theme.mainLongButtonPressableContainer}>
                   <View style={theme.mainLongButtonPressableView}>
@@ -461,7 +459,7 @@ export function Home() {
                 <LongButton
                   onPress={() => checkUpdateAvailable()}
                   icons={{ names: [null, "repeat-outline"], size: [null, 20] }}
-                  text="Check for Module update"
+                  text="Check for Module Update"
                 />
               ) : (
                 // UNKNOWN STATE: SHOULD NOT REACH

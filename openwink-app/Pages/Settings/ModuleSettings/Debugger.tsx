@@ -327,7 +327,7 @@ export function Debugger() {
 
       {/* Search & Filter Bar */}
       <View style={{
-        width: "105%",
+        width: "95%",
         display: "flex",
         flexDirection: "row",
         alignItems: "center",

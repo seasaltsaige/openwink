@@ -331,7 +331,7 @@ export function ModifyView({ type, commandName, onDiscard, onSave }: IModifyView
         <TooltipHeader
           tooltipContent={
             <Text style={theme.tooltipContainerText}>
-              Give your commands sequence a memorable name so you can add use it quickly from the preset screen, or add it as a button press sequence!
+              Give your command sequence a memorable name so you can use it quickly from the preset screen, or add it as a button press sequence!
             </Text>
           }
           tooltipTitle="Command Name"
@@ -373,8 +373,9 @@ export function ModifyView({ type, commandName, onDiscard, onSave }: IModifyView
       />
 
 
-      <View style={{ height: "65%" }}>
+      <View style={{ flex: 1, width: "100%" }}>
         <DragList
+          style={{ width: "100%", flex: 1 }}
           contentContainerStyle={{
             width: "100%",
             display: "flex",
@@ -382,6 +383,7 @@ export function ModifyView({ type, commandName, onDiscard, onSave }: IModifyView
             alignItems: "center",
             justifyContent: "flex-start",
             rowGap: 12,
+            paddingBottom: 85 + insets.bottom,
           }}
 
           scrollEnabled
@@ -536,7 +538,7 @@ export function ModifyView({ type, commandName, onDiscard, onSave }: IModifyView
         animationType="fade"
         header={"Are you sure?"}
         body={
-          `Are you sure you want to discard changes made to ${commandName ? commandName : "this command"}? You will need to restart to create a new command.`
+          `Are you sure you want to discard changes made to ${commandName ? commandName : "this command"}? Any unsaved changes will be lost.`
         }
         cancelButton="Cancel"
         confirmButton={"Discard Changes"}

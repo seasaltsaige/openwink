@@ -158,20 +158,27 @@ export function Information() {
             <View style={theme.infoBoxInner}>
 
               <View style={theme.infoBoxInnerContentView}>
-                <Text style={[theme.infoBoxInnerContentText, { opacity: 0.6 }]}>
+                <Text style={[theme.infoBoxInnerContentText, { opacity: 0.6, flexShrink: 0 }]}>
                   Pairing Key
                 </Text>
                 <View style={{
+                  flex: 1,
                   flexDirection: "row",
                   alignItems: "center",
-                  justifyContent: "center",
-                  columnGap: 10,
+                  justifyContent: "flex-end",
+                  columnGap: 8,
+                  marginLeft: 12,
                 }}>
 
                   <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.6}
                     style={[
                       theme.infoBoxInnerContentText, {
-                        fontSize: showPairingKey ? 16 : 17,
+                        flexShrink: 1,
+                        textAlign: "right",
+                        fontSize: showPairingKey ? 15 : 17,
                         color: showPairingKey ? colorTheme.headerTextColor : colorTheme.disabledButtonColor
                       }]}
                   >
@@ -181,7 +188,7 @@ export function Information() {
                   </Text>
                   {
                     pairingKey !== "Not Paired" ? (
-                      <Press hitSlop={15} onPress={() => setShowPairingKey(!showPairingKey)}>
+                      <Press style={{ flexShrink: 0 }} hitSlop={15} onPress={() => setShowPairingKey(!showPairingKey)}>
                         {({ pressed }) => (
                           <IonIcons
                             style={{ marginTop: 3 }}
@@ -201,11 +208,16 @@ export function Information() {
                   style={theme.infoBoxInnerContentView}
                   key={key}
                 >
-                  <Text style={[theme.infoBoxInnerContentText, { opacity: 0.6 }]}>
+                  <Text style={[theme.infoBoxInnerContentText, { opacity: 0.6, flexShrink: 0 }]}>
                     {key}
                   </Text>
 
-                  <Text style={theme.infoBoxInnerContentText}>
+                  <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                    style={[theme.infoBoxInnerContentText, { flexShrink: 1, textAlign: "right", marginLeft: 12 }]}
+                  >
                     {appInfo[key as keyof typeof appInfo]}
                   </Text>
                 </View>

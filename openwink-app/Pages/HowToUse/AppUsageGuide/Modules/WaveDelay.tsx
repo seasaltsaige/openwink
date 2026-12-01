@@ -52,7 +52,7 @@ export function WaveDelay() {
                 fontSize: 13,
               }}
             >
-              • Delay of 50% will wait until the first headlight has moved half way before beginning movement.
+              • Delay of 50% will wait until the first headlight has moved halfway before beginning movement.
             </Text>
 
             <Text

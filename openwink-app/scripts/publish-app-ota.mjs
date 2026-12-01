@@ -194,7 +194,7 @@ const infoPayload = {
   minFirmwareVersion,
   description: releaseDescription,
   iosStoreUrl: process.env.IOS_STORE_URL ||
-      'https://github.com/seasaltsaige/openwink/releases/',
+      'https://apps.apple.com/app/id6841195534',
   androidStoreUrl: process.env.ANDROID_STORE_URL ||
       'https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink',
   createdAt,
