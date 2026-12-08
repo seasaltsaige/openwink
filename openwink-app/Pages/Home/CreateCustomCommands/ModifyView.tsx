@@ -71,7 +71,7 @@ export function ModifyView({ type, commandName, onDiscard, onSave }: IModifyView
       setCommandName(cmd.name);
       setUndoLog([cmd]);
     } else setUndoLog([]);
-  }, []));
+  }, [commandName]));
 
   const discardChanges = () => {
     setCommand({ name: "", command: [] });
@@ -235,7 +235,7 @@ export function ModifyView({ type, commandName, onDiscard, onSave }: IModifyView
           </View>
         </Fragment>
       )
-    }, [command.command]
+    }, [command, colorTheme]
   )
 
   const handleCommandChange = (changeData: CommandChangeData) => {
@@ -375,6 +375,7 @@ export function ModifyView({ type, commandName, onDiscard, onSave }: IModifyView
 
       <View style={{ flex: 1, width: "100%" }}>
         <DragList
+          containerStyle={{ flex: 1, width: "100%" }}
           style={{ width: "100%", flex: 1 }}
           contentContainerStyle={{
             width: "100%",
