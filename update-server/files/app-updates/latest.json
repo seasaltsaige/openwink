@@ -1,9 +1,9 @@
 {
-  "version": "2.2.2",
+  "version": "2.2.3",
   "runtimeVersion": "2.2.1",
-  "minFirmwareVersion": "1.0.6",
-  "description": "Fixes an issue where command components and the Add Component button would not appear when creating or editing custom commands.",
+  "minFirmwareVersion": null,
+  "description": "Fixes custom command editor visibility and allows app updates when no module is paired.",
   "iosStoreUrl": "https://apps.apple.com/app/id6841195534",
   "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink",
-  "createdAt": "2026-12-08T17:07:48.024Z"
+  "createdAt": "2026-12-09T21:58:33.360Z"
 }
