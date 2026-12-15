@@ -11,6 +11,7 @@ export function MainHeader({ text }: { text: string }) {
         numberOfLines={1}
         adjustsFontSizeToFit
         minimumFontScale={0.7}
+        maxFontSizeMultiplier={1.2}
         style={theme.headerText}
       >
         {text}
