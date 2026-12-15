@@ -25,3 +25,6 @@ export * from "./SleepyEyeSVG";
 
 export * from "./ModuleManagementSVG";
 export * from "./ConfirmationPanelSVG";
+
+export * from "./FlyinMiataSVG/FlyinMiataLogoLongSVG";
+export * from "./FlyinMiataSVG/FlyinMiataLogoFMSVG";
