@@ -188,7 +188,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     update(defaultName);
     ThemeStore.reset();
     applyIconForTheme(defaultName);
-  }, [ update, applyIconForTheme ]);
+  }, [update, applyIconForTheme]);
 
   const value: ThemeContextType = useMemo(() => ({
     colorTheme,
@@ -356,7 +356,7 @@ function createThemeStyles(themeColors: ThemeColors, insets: EdgeInsets) {
     headerText: {
       fontSize: 40,
       color: themeColors.headerTextColor,
-      width: "100%",
+      // width: "100%",
       fontFamily: "IBMPlexSans_700Bold"
     },
     contentContainer: {
@@ -902,4 +902,4 @@ function createThemeStyles(themeColors: ThemeColors, insets: EdgeInsets) {
       fontSize: 14,
     }
   })
-}
+}

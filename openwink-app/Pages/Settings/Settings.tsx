@@ -41,6 +41,8 @@ export function Settings() {
             ))
           }
         </View>
+
+
       </ScrollView>
 
       <AboutFooter />

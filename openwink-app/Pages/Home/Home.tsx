@@ -193,7 +193,8 @@ export function Home() {
     <>
       <View style={theme.tabContainer}>
 
-        <MainHeader text="Home" />
+        <MainHeader text="Home" logo />
+
 
         <ScrollView
           style={{ width: "100%", flex: 1 }}
