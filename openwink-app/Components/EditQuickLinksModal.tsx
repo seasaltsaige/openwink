@@ -5,7 +5,8 @@ import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useColorTheme } from "../hooks/useColorTheme";
-import { ModalBlurBackground, SearchBarFilter } from ".";
+import { ModalBlurBackground } from "./ModalBlurBackground";
+import { SearchBarFilter } from "./SearchBarFilter";
 
 export type QuickLink = {
   navigation: {
