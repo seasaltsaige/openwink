@@ -874,7 +874,7 @@ export function SleepyEyeSettings() {
               type: "success",
               visibilityTime: 3000,
               text1: "Success",
-              text2: `Successfully reset module sleepy positions to L:%${headlightPosition.left} R:%${headlightPosition.right}`,
+              text2: `Successfully reset module sleepy positions to L:${headlightPosition.left}% R:${headlightPosition.right}%`,
             });
           }).catch(() => {
             Toast.show({
@@ -894,7 +894,7 @@ export function SleepyEyeSettings() {
               type: "success",
               visibilityTime: 3000,
               text1: "Success",
-              text2: `Successfully updated module sleepy positions to L:%${headlightPosition.left} R:%${headlightPosition.right}`,
+              text2: `Successfully updated module sleepy positions to L:${headlightPosition.left}% R:${headlightPosition.right}%`,
             });
           }).catch(() => {
             Toast.show({
