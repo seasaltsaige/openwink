@@ -983,7 +983,7 @@ export const BleConnectionProvider: React.FC<{ children: React.ReactNode }> = ({
 
     // Start scanning
     manager.startDeviceScan(
-      null,
+      [BLE.SERVICES.WINK.UUID],
       {
         allowDuplicates: true,
         callbackType: ScanCallbackType.AllMatches,
