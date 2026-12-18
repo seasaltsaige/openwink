@@ -15,7 +15,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: variant === "development" ? "OpenWink Development" : "OpenWink",
   slug: process.env.EXPO_SLUG ?? "openwink",
   version: "2.2.3",
-  runtimeVersion: "2.2.1",
+  runtimeVersion: "2.2.3",
   updates: {
     enabled: true,
     checkAutomatically: "NEVER",
@@ -40,7 +40,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     backgroundColor: "#004d26",
   },
   ios: {
-    supportsTablet: true,
+    supportsTablet: false,
     bundleIdentifier: variant === "development" ? "com.seasaltsaige.openwink.dev" : "com.seasaltsaige.openwink",
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false
