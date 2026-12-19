@@ -1,9 +1,9 @@
 {
-  "version": "2.2.3",
-  "runtimeVersion": "2.2.1",
+  "version": "2.2.5",
+  "runtimeVersion": "2.2.4",
   "minFirmwareVersion": null,
-  "description": "Fixes custom command editor visibility and allows app updates when no module is paired.",
+  "description": "Add logo to all main pages",
   "iosStoreUrl": "https://apps.apple.com/app/id6841195534",
   "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink",
-  "createdAt": "2026-12-09T21:58:33.360Z"
+  "createdAt": "2026-12-19T06:00:41.222Z"
 }

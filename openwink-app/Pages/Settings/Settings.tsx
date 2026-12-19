@@ -14,7 +14,7 @@ export function Settings() {
 
   return (
     <View style={theme.tabContainer}>
-      <MainHeader text="Settings" />
+      <MainHeader text="Settings" logo />
 
       <ScrollView
         style={{ width: "100%", flex: 1 }}
