@@ -40,8 +40,7 @@ export function SleepyEyeSettings() {
   //@ts-ignore
   const { backHumanReadable } = route.params;
 
-  const disabledStatus =
-    (!isConnected || ((leftStatus !== 1 && leftStatus !== 0) || (rightStatus !== 1 && rightStatus !== 0)));
+  const disabledStatus = (!isConnected);
 
   const [leftActive, setLeftActive] = useState(false);
   const [rightActive, setRightActive] = useState(false);
