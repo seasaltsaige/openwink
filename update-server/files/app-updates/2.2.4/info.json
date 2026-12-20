@@ -1,9 +1,9 @@
 {
-  "version": "2.2.6",
+  "version": "2.2.7",
   "runtimeVersion": "2.2.4",
   "minFirmwareVersion": null,
-  "description": "Fix broken tooltip display + Allow Sleepy Eye Customization while active",
+  "description": "Allow Sleepy Eye Customization while active",
   "iosStoreUrl": "https://apps.apple.com/app/id6841195534",
   "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink",
-  "createdAt": "2026-12-20T02:27:42.562Z"
+  "createdAt": "2026-12-20T04:15:03.952Z"
 }
