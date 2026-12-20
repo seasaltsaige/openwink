@@ -118,9 +118,9 @@ export function SleepyEyeSettings() {
             setTooltipOpen: setPositionTooltipOpen,
             tooltipOpen: positionTooltipOpen,
           }}
-          useModal={false}
+          // useModal={false}
           tooltipContent={
-            <>
+            <View>
               <Text style={theme.tooltipContainerText}>
                 Position of the headlights when the module is in Sleepy Eye Mode, measured from the lowered headlight state.{"\n"}
                 25% = ~25% raised{"\n"}
@@ -161,7 +161,7 @@ export function SleepyEyeSettings() {
                 </Pressable>
 
               </View>
-            </>
+            </View>
           }
           tooltipTitle="Headlight Position"
         />
@@ -240,7 +240,7 @@ export function SleepyEyeSettings() {
                   }]
                 }]}
                 content={
-                  <>
+                  <View>
                     <Text
                       style={theme.tooltipContainerText}
                     >
@@ -336,7 +336,7 @@ export function SleepyEyeSettings() {
                         )}
                       </Pressable>
                     </View>
-                  </>
+                  </View>
                 }
                 closeOnBackgroundInteraction={false}
                 closeOnContentInteraction={false}
@@ -345,7 +345,7 @@ export function SleepyEyeSettings() {
                 useReactNativeModal={false}
                 backgroundColor="transparent"
                 horizontalAdjustment={-35}
-                topAdjustment={-119}
+                topAdjustment={-177}
                 showChildInTooltip
                 childContentSpacing={-25}
               >
@@ -439,7 +439,7 @@ export function SleepyEyeSettings() {
                 }]
               }]}
               content={
-                <>
+                <View>
                   <Text
                     style={theme.tooltipContainerText}
                   >
@@ -508,7 +508,7 @@ export function SleepyEyeSettings() {
                       )}
                     </Pressable>
                   </View>
-                </>
+                </View>
               }
               closeOnBackgroundInteraction={false}
               closeOnContentInteraction={false}
@@ -517,7 +517,7 @@ export function SleepyEyeSettings() {
               useReactNativeModal={false}
               backgroundColor="transparent"
               horizontalAdjustment={-15}
-              topAdjustment={-119}
+              topAdjustment={-177}
               childContentSpacing={159}
             >
               <View
@@ -677,7 +677,7 @@ export function SleepyEyeSettings() {
             }]}
 
             content={
-              <>
+              <View>
                 <Text
                   style={theme.tooltipContainerText}
                 >
@@ -746,7 +746,7 @@ export function SleepyEyeSettings() {
                     )}
                   </Pressable>
                 </View>
-              </>
+              </View>
             }
             placement="bottom"
             useReactNativeModal={false}
@@ -755,7 +755,7 @@ export function SleepyEyeSettings() {
             closeOnChildInteraction={false}
             backgroundColor="transparent"
             horizontalAdjustment={-15}
-            topAdjustment={-119}
+            topAdjustment={-177}
             parentWrapperStyle={{ width: "100%", alignItems: "center", justifyContent: "center" }}
           >
             <Pressable
@@ -799,16 +799,13 @@ export function SleepyEyeSettings() {
         </View>
 
         <TooltipHeader
-          useModal={false}
           tooltipContent={
-            <>
-              <Text style={theme.tooltipContainerText}>
-                Quick presets for each headlight side when{"\n"}Sleepy Eye Mode is active.{"\n"}
-                High = 75%{"\n"}
-                Middle = 50%{"\n"}
-                Low = 25%
-              </Text>
-            </>
+            <Text style={theme.tooltipContainerText}>
+              Quick presets for each headlight side when{"\n"}Sleepy Eye Mode is active.{"\n"}
+              High = 75%{"\n"}
+              Middle = 50%{"\n"}
+              Low = 25%
+            </Text>
           }
           tooltipTitle="Quick Presets"
         />
