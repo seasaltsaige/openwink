@@ -45,7 +45,7 @@ export function Firmware() {
               fontSize: 15,
             }}
           >
-            To ensure that the update completes successfully, remain nearby the car for the duration of the update.{"\n"}
+            To ensure that the update completes successfully, remain near the car for the duration of the update.{"\n"}
             An update should take ~30 seconds to a minute, but can take longer if the connection is unstable.
           </Text>
 
@@ -58,7 +58,7 @@ export function Firmware() {
               fontSize: 13,
             }}
           >
-            If an update hangs, or takes longer than 5 minutes to complete, try to restart the app and restart the update proceedure.
+            If an update hangs or takes longer than 5 minutes to complete, try restarting the app and restarting the update procedure.
           </Text>
 
         </>

@@ -43,7 +43,7 @@ export function Connection() {
               fontSize: 14,
             }}
           >
-            2. Ensure you are within a reasonable distance from the car, ~10 feet (~3 meters) should be more than close enough. If the issue persists, attempt to open the hood of the car, reducing blockage by the car panels.
+            2. Ensure you are within a reasonable distance from the car; ~10 feet (~3 meters) should be more than close enough. If the issue persists, attempt to open the hood of the car, reducing blockage by the car panels.
           </Text>
 
 
@@ -81,7 +81,7 @@ export function Connection() {
               fontSize: 14,
             }}
           >
-            5. Disconnect the module connector, and unplug and reconnect the connector to fully power cycle the module.
+            5. Unplug and reconnect the module connector to fully power cycle the module.
           </Text>
 
           <Text

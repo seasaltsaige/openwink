@@ -34,7 +34,7 @@ export function Theme() {
               fontSize: 15,
             }}
           >
-            This will take you to a page as shown which allows you to choose from six predefined themes, all stemming from the NA Miata color schemes. Crystal White is the apps one light theme, and the rest are variations of the dark theme.
+            This will take you to a page as shown which allows you to choose from six predefined themes, all stemming from the NA Miata color schemes. Crystal White is the app's only light theme, and the rest are variations of the dark theme.
           </Text>
 
         </>

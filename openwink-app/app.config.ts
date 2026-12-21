@@ -1,21 +1,21 @@
 import { ConfigContext, ExpoConfig } from '@expo/config';
 import dotenv from 'dotenv';
 
-const UPDATE_SERVER_BASE = "https://update-server.netlify.app";
-const OTA_API_KEY = process.env.EXPO_PUBLIC_OTA_API_KEY ?? "Cb8VHA})liX~azNU&+;KV{22:`16'S{@g;d<$Cu@H0`0k/Qh>]";
-
 require('ts-node/register/transpile-only');
 
-dotenv.config();
+dotenv.config({ path: ['.env.local', '.env'], quiet: true });
+
+const UPDATE_SERVER_BASE = process.env.EXPO_PUBLIC_UPDATE_SERVER_BASE ?? "https://update-server.netlify.app";
+const OTA_API_KEY = process.env.EXPO_PUBLIC_OTA_API_KEY ?? "Cb8VHA})liX~azNU&+;KV{22:`16'S{@g;d<$Cu@H0`0k/Qh>]";
 
 const variant = process.env.APP_VARIANT ?? 'production';
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: variant === "development" ? "OpenWink Development" : "OpenWink",
-  slug: process.env.EXPO_SLUG || "openwink",
-  version: "2.1.1",
-  runtimeVersion: "2.1.0",
+  slug: process.env.EXPO_SLUG ?? "openwink",
+  version: "2.2.8",
+  runtimeVersion: "2.2.4",
   updates: {
     enabled: true,
     checkAutomatically: "NEVER",
@@ -40,7 +40,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     backgroundColor: "#004d26",
   },
   ios: {
-    supportsTablet: true,
+    supportsTablet: false,
     bundleIdentifier: variant === "development" ? "com.seasaltsaige.openwink.dev" : "com.seasaltsaige.openwink",
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false
@@ -51,25 +51,30 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       foregroundImage: "./assets/icon_british_racing_green_android.png",
       backgroundColor: "#004d26"
     },
-    permissions: [
-      "android.permission.BLUETOOTH",
-      "android.permission.BLUETOOTH_ADMIN",
-      "android.permission.BLUETOOTH_CONNECT",
-      "android.permission.ACCESS_FINE_LOCATION"
-    ],
     package: variant === "development" ? "com.seasaltsaige.openwink.dev" : "com.seasaltsaige.openwink"
   },
   web: {
     favicon: "./assets/favicon.png"
   },
   plugins: [
-    "react-native-ble-plx",
+    [
+      "react-native-ble-plx",
+      {
+        isBackgroundEnabled: false,
+        neverForLocation: true,
+        bluetoothAlwaysPermission:
+          "OpenWink uses Bluetooth to discover, connect to, and control your vehicle's OpenWink headlight module.",
+      }
+    ],
     "expo-font",
     [
       "expo-build-properties",
       {
         android: {
-          kotlinVersion: "1.9.25",
+          compileSdkVersion: 36,
+          targetSdkVersion: 36,
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true,
           useLegacyPackaging: variant !== "production"
         },
         ios: {
@@ -107,17 +112,21 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         }
       }
     ],
-    [
-      "expo-dev-client",
-      {
-        "launchMode": "most-recent",
-      }
-    ],
+    ...(variant === "development"
+      ? [
+        [
+          "expo-dev-client",
+          {
+            launchMode: "most-recent",
+          },
+        ] as [string, any],
+      ]
+      : []),
   ],
-  owner: process.env.EXPO_OWNER,
+  owner: process.env.EXPO_OWNER ?? "seasaltsaige",
   extra: {
     eas: {
-      projectId: process.env.EXPO_PROJECT_ID
+      projectId: process.env.EXPO_PROJECT_ID ?? "6f04b4b4-4888-49c9-8dd1-51111d08e58b"
     }
   }
 });

@@ -20,7 +20,7 @@ export function ModuleManagement() {
               fontSize: 15,
             }}
           >
-            There are three major management settings located in "Module Settings". One non-destructive action, and two permanent, non-reversable actions.
+            There are three major management settings located in "Module Settings": one non-destructive action and two permanent, non-reversible actions.
           </Text>
 
           <ModuleManagementSVG />
@@ -58,7 +58,7 @@ export function ModuleManagement() {
               fontSize: 13,
             }}
           >
-            {"    "}• A full module settings reset will delete all saved presets, pairing, and device data off of both the module and the phone, essentially performing a factory reset.  This can also be achieved by pressing the retractor button twenty (20) times in a row.
+            {"    "}• A full module settings reset will delete all saved presets, pairing, and device data off of both the module and the phone, essentially performing a factory reset. This can also be achieved by pressing the retractor button twenty (20) times in a row.
           </Text>
 
 

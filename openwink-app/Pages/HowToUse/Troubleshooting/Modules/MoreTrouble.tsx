@@ -18,7 +18,7 @@ export function MoreTrouble() {
               fontSize: 15,
             }}
           >
-            Still having trouble or your issue isn't mentioned here? Many problems are solved by a reset or restart of the module. If you still need more help, you can contact us for more help.
+            Still having trouble or your issue isn't mentioned here? Many problems are solved by a reset or restart of the module. If you still need more help, you can contact us below.
           </Text>
 
 

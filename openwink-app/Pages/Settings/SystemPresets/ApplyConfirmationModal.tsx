@@ -116,7 +116,7 @@ export const ApplyConfirmationModal = (props: IApplyConfirmationModal) => {
                 onClose={() => setApplyTooltipOpen(false)}
                 content={
                   <Text style={theme.tooltipContainerText}>
-                    If enabled, applying the settings profile will apply the Bluetooth pairing info stored in the profile. This is useful when switching between profiles used between different devices. If disabled, applying the settings profile will keep the current Bluetooth pairing info.
+                    If enabled, applying the settings profile will apply the Bluetooth pairing info stored in the profile. This is useful when switching between profiles for different modules. If disabled, applying the settings profile will keep the current Bluetooth pairing info.
                   </Text>
                 }
                 closeOnBackgroundInteraction
@@ -152,6 +152,7 @@ export const ApplyConfirmationModal = (props: IApplyConfirmationModal) => {
 
 
           <View style={{
+            width: "100%",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -163,6 +164,7 @@ export const ApplyConfirmationModal = (props: IApplyConfirmationModal) => {
               style={({ pressed }) => ({
                 backgroundColor: pressed ? colorTheme.backgroundPrimaryColor : colorTheme.buttonColor,
                 width: "60%",
+                paddingHorizontal: 18,
                 paddingVertical: 6,
                 borderRadius: 20,
                 boxShadow: "0 2px 4px rgba(0, 0, 0, 0.2)"

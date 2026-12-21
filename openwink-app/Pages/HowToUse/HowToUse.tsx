@@ -22,7 +22,7 @@ export function HowToUse() {
 
   return (
     <View style={theme.tabContainer}>
-      <MainHeader text="Help" />
+      <MainHeader text="Help" logo />
 
       <InfoPageHeader
         onSelect={(cat) => setSelectedPage(cat)}

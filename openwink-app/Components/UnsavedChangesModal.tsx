@@ -86,7 +86,7 @@ export function UnsavedChangesModal({
               textAlign: "center"
             }}
           >
-            You have unsaved changes, would you like to save before exiting? Unsaved changes will be discarded.
+            You have unsaved changes. Would you like to save before exiting? Unsaved changes will be discarded.
           </Text>
 
           <View style={{

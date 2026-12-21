@@ -1,4 +1,4 @@
-import { Modal, Pressable, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useColorTheme } from "../../hooks/useColorTheme";
 import { Component, useReducer, useState } from "react";
@@ -76,7 +76,14 @@ export function Onboarding({
           indexPressed={(index) => dispatchPageUpdate({ type: PageUpdateType.SET_PAGE, payload: index })}
         />
 
-        <CurrentScreen />
+        <ScrollView
+          key={state.index}
+          style={{ width: "100%", flex: 1 }}
+          contentContainerStyle={{ flexGrow: 1 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <CurrentScreen />
+        </ScrollView>
 
         <View style={{
           flexDirection: "row",

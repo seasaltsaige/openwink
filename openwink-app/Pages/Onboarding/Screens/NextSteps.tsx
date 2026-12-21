@@ -133,7 +133,7 @@ export function NextSteps() {
         color: `${colorTheme.headerTextColor}B0`,
         marginBottom: 45,
       }}>
-        Get started with ready made actions, then customize your own sequences and settings when you are ready.
+        Get started with ready-made actions, then customize your own sequences and settings when you are ready.
       </Text>
 
     </View>

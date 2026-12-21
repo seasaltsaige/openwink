@@ -42,7 +42,7 @@ export function OrientationMovement() {
               fontSize: 14,
             }}
           >
-            1. If the module is installed on the intake side of the engine bay, left - right orientation will be swapped for both interior and exterior references. Ensuring the module is installed on the exhaust side will correlate headlight side and reference.
+            1. If the module is installed on the intake side of the engine bay, left-right orientation will be swapped for both interior and exterior references. Ensuring the module is installed on the exhaust side will correlate headlight side and reference.
           </Text>
 
           <Text
@@ -54,7 +54,7 @@ export function OrientationMovement() {
               fontSize: 14,
             }}
           >
-            2. Ensure that orientation settings are set correctly. By default, the module prefers internal, cabin based reference. If this does not work, it can be adjusted to an exterior reference.
+            2. Ensure that orientation settings are set correctly. By default, the module uses an internal, cabin-based reference. If this does not work, it can be adjusted to an exterior reference.
           </Text>
 
           <Text
@@ -78,7 +78,7 @@ export function OrientationMovement() {
               fontSize: 14,
             }}
           >
-            1. Send headlights to either up or down position. If one or both headlights move to the opposite position, manually adjust the missbehaving headlight(s) with the adjustment knob on the motor until they are in the correct position.
+            1. Send headlights to either the up or down position. If one or both headlights move to the opposite position, manually adjust the misbehaving headlight(s) with the adjustment knob on the motor until they are in the correct position.
           </Text>
           
 

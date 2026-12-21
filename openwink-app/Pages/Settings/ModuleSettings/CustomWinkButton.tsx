@@ -153,7 +153,17 @@ export function CustomWinkButton() {
           deviceStatus
         />
 
+        <ScrollView
+          style={{ width: "100%", flex: 1 }}
+          contentContainerStyle={{
+            alignItems: "center",
+            rowGap: 12,
+            paddingBottom: 80,
+          }}
+          showsVerticalScrollIndicator={false}
+        >
         <View style={{
+          width: "100%",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "space-evenly",
@@ -197,7 +207,7 @@ export function CustomWinkButton() {
                 onClose={() => setBypassToolTipOpen(false)}
                 content={
                   <Text style={theme.tooltipContainerText}>
-                    Bypass mode allows Custom Button Actions to be used while headlight lights are switched on.{"\n"}
+                    Bypass mode allows Custom Button Actions to be used while headlights are switched on.{"\n"}
                     Note: A single press while lights are switched on will raise the headlights.
                   </Text>
                 }
@@ -285,11 +295,9 @@ export function CustomWinkButton() {
         </View>
 
         <View style={{
+          width: "100%",
           alignItems: "center",
           rowGap: 10,
-          marginBottom: 60,
-          // backgroundColor: "pink",
-          flex: 1,
         }}>
           {/* Button Actions Tooltip */}
           <View style={theme.intervalInfoContainer}>
@@ -297,7 +305,7 @@ export function CustomWinkButton() {
               tooltipContent={
                 <Text style={theme.tooltipContainerText}>
                   List of actions certain sequences of button presses will activate.
-                  The default single button press is unable to be adjusted due to saftey reasons.
+                  The default single button press cannot be adjusted for safety reasons.
                 </Text>
               }
               tooltipTitle="Button Actions"
@@ -305,12 +313,13 @@ export function CustomWinkButton() {
           </View>
 
           <View style={{
-            flex: 1,
+            width: "100%",
             alignItems: "center",
             rowGap: 10,
           }}>
-            <ScrollView
-              contentContainerStyle={{
+            <View
+              style={{
+                width: "100%",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
@@ -398,7 +407,7 @@ export function CustomWinkButton() {
                     </Text>
                   )
               }
-            </ScrollView>
+            </View>
 
             <View style={{
               flexDirection: "row",
@@ -459,6 +468,7 @@ export function CustomWinkButton() {
 
           </View>
         </View>
+        </ScrollView>
 
 
         <SettingsToolbar

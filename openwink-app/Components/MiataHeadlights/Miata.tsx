@@ -42,8 +42,12 @@ export const Miata: React.FC<MiataProps> = ({
   outlineStrokeWidth = 0.2,
   haloColor = "#ffffff",
   haloBlur = 4,
-  haloOpacity = 100,
+  haloOpacity = 1,
 }) => {
+  const clampedHaloOpacity = Math.max(0, Math.min(1, haloOpacity));
+  const haloR = parseInt(haloColor.slice(1, 3), 16) / 255;
+  const haloG = parseInt(haloColor.slice(3, 5), 16) / 255;
+  const haloB = parseInt(haloColor.slice(5, 7), 16) / 255;
   const aspectRatio = 130.04262 / 83.751434;
   const calculatedHeight = width / aspectRatio;
 
@@ -69,13 +73,11 @@ export const Miata: React.FC<MiataProps> = ({
           <FeColorMatrix
             in="blur"
             type="matrix"
-            values={`0 0 0 0 ${parseInt(haloColor.slice(1, 3), 16) / 255} 
-                     0 0 0 0 ${parseInt(haloColor.slice(3, 5), 16) / 255} 
-                     0 0 0 0 ${parseInt(haloColor.slice(5, 7), 16) / 255} 
-                     0 0 0 ${haloOpacity} 0`}
+            values={`0 0 0 0 ${haloR} 0 0 0 0 ${haloG} 0 0 0 0 ${haloB} 0 0 0 ${clampedHaloOpacity} 0`}
             result="halo"
           />
           <FeMerge>
+            <FeMergeNode in="halo" />
             <FeMergeNode in="halo" />
             <FeMergeNode in="SourceGraphic" />
           </FeMerge>

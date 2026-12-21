@@ -21,7 +21,7 @@ export function CustomButton() {
               fontSize: 15,
             }}
           >
-            The Custom Retractor Button settings allow you to customize the behaviors of the OEM Retractor Button located on the Dash of the car.
+            The Custom Retractor Button settings allow you to customize the behaviors of the OEM retractor button located on the dash of the car.
           </Text>
 
           <Text
@@ -35,7 +35,7 @@ export function CustomButton() {
           >
             To change these settings, navigate to "Settings" → "Module Settings" → "Customize Button Actions".{"\n"}
             {"    "}Customizations can be enabled or disabled, allowing for OEM behavior of the retractor button, and disabling all customization logic, except for reset sequences.{"\n"}
-            {"    "}Headlight bypass allows for use of Button Customizations while the cars headlight lights are turned on. While enabled, all actions return to the "Up" position for safety reasons. This should not be used at night.
+            {"    "}Headlight bypass allows for use of button customizations while the car's headlights are turned on. While enabled, all actions return to the "Up" position for safety reasons. This should not be used at night.
           </Text>
 
           <CustomButtonAndBypassSVG />
@@ -49,7 +49,7 @@ export function CustomButton() {
               fontSize: 15,
             }}
           >
-            Press Interval adjusts the maximum length between button presses, before an action is executed. Lower delays mean a more responsive button when the sequence is finished, but must be executed faster. A higher delay means it is easier to execute, but has a higher execution lag when finished. A middle ground of ~400 to 500ms is recommended.
+            Press Interval adjusts the maximum time between button presses before an action is executed. Lower delays mean a more responsive button when the sequence is finished, but must be executed faster. A higher delay means it is easier to execute, but has a higher execution lag when finished. A middle ground of ~400 to 500ms is recommended.
           </Text>
 
           <EditPressIntervalSVG />
@@ -78,7 +78,7 @@ export function CustomButton() {
             }}
           >
             After pressing "Add Action" or "Edit", you will see the following customization panel. If you prefer to keep things simpler, you can choose from one of the many pre-defined Single Actions, ranging from Left Wink to Sleepy Eye.{"\n"}
-            If you want more customization, you can create a custom command, at set your button action to run the custom command when executed.
+            If you want more customization, you can create a custom command and set your button action to run the custom command when executed.
           </Text>
 
           <CustomButtonActionPanelSVG />

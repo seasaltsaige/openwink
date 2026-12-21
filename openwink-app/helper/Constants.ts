@@ -82,6 +82,19 @@ export enum OTAControlCommand {
   HALT = 0x03,
 }
 
+export enum AuthPacket {
+  HELLO = 0x00,
+  NEED_KEY = 0x01,
+  OFFER_KEY = 0x02,
+  OK = 0x03,
+  KEY_DATA = 0x01,
+  ABORT = 0xFF,
+  FAIL = 0xFF,
+}
+
+export const AUTH_KEY_LENGTH = 20;
+export const AUTH_HANDSHAKE_TIMEOUT_MS = 6000;
+
 export const ATT_HEADER_SIZE = 3;
 export const OTA_ACK_WINDOW_SIZE = 20;
 
@@ -106,11 +119,23 @@ export const DebugLevelLabels: Record<DebugLevel, string> = {
 // If you are a user working on your own build of the app
 // you can set EXPO_PUBLIC_UPDATE_URL in .env.local or update the local IP below.
 // use ipconfig or ifconfig to view your local IP addr.
+export const UPDATE_SERVER_BASE =
+  process.env.EXPO_PUBLIC_UPDATE_SERVER_BASE ??
+  "https://update-server.netlify.app";
+
+export const PRIVACY_POLICY_URL =
+  process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL ??
+  "https://update-server.netlify.app/privacy";
+
+export const IOS_STORE_URL = "https://apps.apple.com/app/id6841195534";
+export const ANDROID_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink";
+
 export const UPDATE_URL =
   process.env.EXPO_PUBLIC_UPDATE_URL ??
   (__DEV__
     ? "http://172.20.9.16:3000/.netlify/functions/api/update"
-    : "https://update-server.netlify.app/.netlify/functions/api/update");
+    : `${UPDATE_SERVER_BASE}/.netlify/functions/api/update`);
 
 export const OTA_API_KEY =
   process.env.EXPO_PUBLIC_OTA_API_KEY ??

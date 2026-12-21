@@ -1,9 +1,9 @@
 {
-  "version": "2.1.1",
-  "runtimeVersion": "2.1.0",
+  "version": "2.2.8",
+  "runtimeVersion": "2.2.4",
   "minFirmwareVersion": null,
-  "description": "Attempt to fix crashing issue during onboarding on some devices",
-  "iosStoreUrl": "https://github.com/seasaltsaige/openwink/releases/",
-  "androidStoreUrl": "https://github.com/seasaltsaige/openwink/releases/",
-  "createdAt": "2026-10-29T02:21:55.355Z"
+  "description": "Fix App Theme page spacing and content display",
+  "iosStoreUrl": "https://apps.apple.com/app/id6841195534",
+  "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink",
+  "createdAt": "2026-12-21T03:51:32.955Z"
 }

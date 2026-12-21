@@ -1,5 +1,6 @@
-import { ActivityIndicator, Linking, Modal, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Linking, Modal, Platform, Pressable, Text, View } from "react-native";
 import { useColorTheme } from "../hooks/useColorTheme";
+import { ANDROID_STORE_URL, IOS_STORE_URL } from "../helper/Constants";
 import { useBleMonitor } from "../Providers/BleMonitorProvider";
 import { ModalBlurBackground } from "./ModalBlurBackground";
 import { useCallback, useEffect, useState } from "react";
@@ -366,7 +367,7 @@ export function ModuleUpdateModal({
                       fontSize: 11,
                       textAlign: "center",
                     }}>
-                      Do not close the app while updates are in progress
+                      Do not close the app while updates are in progress.
                     </Text>
                   </View>
                 </View>
@@ -417,9 +418,9 @@ export function ModuleUpdateModal({
                         onRequestAppUpdate();
                         return;
                       }
-                      // Eventually should open corresponding app store page
-                      // iOS/Android check
-                      await Linking.openURL(`https://github.com/seasaltsaige/openwink/releases/`);
+                      await Linking.openURL(
+                        Platform.OS === "ios" ? IOS_STORE_URL : ANDROID_STORE_URL
+                      );
                       close(false);
                     }}
                   >
@@ -509,7 +510,7 @@ export function ModuleUpdateModal({
                       // width: "auto",
                       // textAlign: "center"
                     }}>
-                      Do not disconnect while module updates are in progress
+                      Do not disconnect while module updates are in progress.
                     </Text>
                   </View>
                 </>

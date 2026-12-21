@@ -5,11 +5,13 @@ import Toast from "react-native-toast-message";
 
 import { useColorTheme } from "../hooks/useColorTheme";
 import { useBleMonitor } from "../Providers/BleMonitorProvider";
+import { useBleConnection } from "../Providers/BleConnectionProvider";
 import { ModalBlurBackground } from "./ModalBlurBackground";
 import { ERROR_TYPE, UPDATE_STATUS } from "../hooks/useUpdateManager";
 import { AppUpdateInfo } from "../helper/Handlers/App";
-import { FirmwareStore } from "../Storage";
-import { compareVersions, getRunningAppVersion } from "../helper/Functions";
+import { ANDROID_STORE_URL, IOS_STORE_URL } from "../helper/Constants";
+import { DeviceMACStore, FirmwareStore } from "../Storage";
+import { compareVersions, getDevicePasskey, getRunningAppVersion } from "../helper/Functions";
 
 enum ModalState {
   DESCRIPTION,
@@ -38,10 +40,12 @@ export function AppUpdateModal({
 }: IAppUpdateModal) {
   const { colorTheme } = useColorTheme();
   const { firmwareVersion } = useBleMonitor();
+  const { mac } = useBleConnection();
 
   const [modalState, setModalState] = useState(ModalState.DESCRIPTION);
 
   const currentAppVersion = getRunningAppVersion();
+  const hasPairedModule = mac || DeviceMACStore.getStoredMAC() || getDevicePasskey() !== "Not Paired"
   const knownFirmwareVersion =
     firmwareVersion || FirmwareStore.getFirmwareVersion();
 
@@ -49,6 +53,7 @@ export function AppUpdateModal({
     if (!updateInfo) return;
 
     if (
+      hasPairedModule &&
       updateInfo.minFirmwareVersion &&
       (!knownFirmwareVersion ||
         compareVersions(updateInfo.minFirmwareVersion, knownFirmwareVersion) > 0)
@@ -60,18 +65,16 @@ export function AppUpdateModal({
     if (updateInfo.requiresStoreUpdate) {
       const storeUrl =
         Platform.OS === "ios"
-          ? updateInfo.iosStoreUrl
-          : updateInfo.androidStoreUrl;
-      await Linking.openURL(
-        storeUrl || "https://github.com/seasaltsaige/openwink/releases/"
-      );
+          ? updateInfo.iosStoreUrl || IOS_STORE_URL
+          : updateInfo.androidStoreUrl || ANDROID_STORE_URL;
+      await Linking.openURL(storeUrl);
       close(false);
       return;
     }
 
     setModalState(ModalState.UPDATE);
     startUpdate();
-  }, [updateInfo, knownFirmwareVersion, startUpdate, close]);
+  }, [updateInfo, hasPairedModule, knownFirmwareVersion, startUpdate, close]);
 
   useEffect(() => {
     if (modalState === ModalState.UPDATE && error !== ERROR_TYPE.ERR_NONE) {
@@ -390,7 +393,7 @@ export function AppUpdateModal({
                       fontSize: 10,
                     }}
                   >
-                    The app will automatically restart once the update finishes
+                    The app will automatically restart once the update finishes.
                   </Text>
                 </View>
               </>
