@@ -33,7 +33,7 @@ export function AppTheme() {
         contentContainerStyle={{
           flexGrow: 1,
           alignItems: "center",
-          justifyContent: "space-between",
+          justifyContent: "flex-start",
           rowGap: 24,
           paddingBottom: 20,
         }}
@@ -65,7 +65,6 @@ export function AppTheme() {
             )
           }
         </View>
-
         <Pressable
           style={({ pressed }) => [pressed ? theme.rangeSliderButtonsPressed : theme.rangeSliderButtons, { marginBottom: 10, paddingRight: 15, width: 185, justifyContent: "space-evenly" }]}
           onPress={() => reset()}
