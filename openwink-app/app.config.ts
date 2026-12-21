@@ -14,7 +14,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: variant === "development" ? "OpenWink Development" : "OpenWink",
   slug: process.env.EXPO_SLUG ?? "openwink",
-  version: "2.2.7",
+  version: "2.2.8",
   runtimeVersion: "2.2.4",
   updates: {
     enabled: true,
