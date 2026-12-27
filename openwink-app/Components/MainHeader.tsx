@@ -1,7 +1,10 @@
-import { Text, View } from "react-native";
+import { Linking, Pressable, Text, View } from "react-native";
 
 import { useColorTheme } from "../hooks/useColorTheme";
 import { FlyinMiataLogoLongSVG } from "./SVG";
+
+// temp until product page exists
+const FM_PRODUCT_URL = "https://flyinmiata.com/";
 
 export function MainHeader({ text, logo }: { text: string, logo?: boolean }) {
   const { theme } = useColorTheme();
@@ -19,9 +22,13 @@ export function MainHeader({ text, logo }: { text: string, logo?: boolean }) {
       </Text>
       {
         (logo) && (
-          <View style={{ marginTop: 20, }}>
-            <FlyinMiataLogoLongSVG />
-          </View>
+          <Pressable style={{ marginTop: 20, }} hitSlop={10} onPress={() => Linking.openURL(FM_PRODUCT_URL)}>
+            {
+              ({ pressed }) => (
+                <FlyinMiataLogoLongSVG pressed={pressed} pressColor="#334fb4" />
+              )
+            }
+          </Pressable>
         )
       }
     </View>

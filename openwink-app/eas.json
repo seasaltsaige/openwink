@@ -10,7 +10,6 @@
         "APP_VARIANT": "development"
       }
     },
-
     "preview": {
       "distribution": "internal",
       "android": {
@@ -20,9 +19,11 @@
         "APP_VARIANT": "preview"
       }
     },
-
     "production": {
       "autoIncrement": true,
+      "ios": {
+        "image": "macos-sequoia-15.6-xcode-26.0"
+      },
       "env": {
         "APP_VARIANT": "production"
       }

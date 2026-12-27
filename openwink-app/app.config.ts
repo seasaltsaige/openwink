@@ -14,8 +14,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: variant === "development" ? "OpenWink Development" : "OpenWink",
   slug: process.env.EXPO_SLUG ?? "openwink",
-  version: "2.2.8",
-  runtimeVersion: "2.2.4",
+  version: "2.3.0",
+  runtimeVersion: "2.3.0",
   updates: {
     enabled: true,
     checkAutomatically: "NEVER",
@@ -75,6 +75,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           targetSdkVersion: 36,
           enableMinifyInReleaseBuilds: true,
           enableShrinkResourcesInReleaseBuilds: true,
+          enableProguardInReleaseBuilds: true,
           useLegacyPackaging: variant !== "production"
         },
         ios: {
