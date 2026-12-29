@@ -4,6 +4,10 @@
 An open-source, programmable pop-up headlight controller for 1989-1997 NA Mazda Miatas/MX-5s. OpenWink supports wink, wave, blink, sleepy-eye, custom animations, configurable button actions, OTA firmware updates, and built-in module diagnostics.
 
 [![Miatas Winking](https://img.shields.io/badge/Miatas-Winking-darkred?style=for-the-badge)](https://tenor.com/view/miata-wink-miata-wink-i-stole-this-gif-pop-up-headlights-gif-25076583)
+
+[![App Store](https://img.shields.io/badge/App_Store-0D96F6?style=for-the-badge&logo=app-store&logoColor=white)](https://apps.apple.com/app/id6841195534)
+[![Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink)
+
 ### Technologies
 
 [![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB)](https://expressjs.com/)
@@ -58,7 +62,7 @@ This repository contains the code base for several components of the project.
 - Provides the update metadata and firmware binary used by the controller application when updating a connected module.
 
 ### Controller Application 
-- Mobile application built with React Native and Expo, allowing for cross platform build for both Android and iOS. (Pre-built app currently available only for Android. See [Custom Build Guide](./docs/build/BUILD.md#custom-build-artifact) for more information)
+- Mobile application built with React Native and Expo, available on both the [iOS App Store](https://apps.apple.com/app/id6841195534) and [Google Play](https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink) (or build your own via the [Custom Build Guide](./docs/build/BUILD.md#custom-build-artifact)).
 - Controller based on Bluetooth Low Energy (BLE), allowing for long range communication and control.
 - **Default Commands**: Left/Right/Both Up, Down, Blink/Wink and Wave.
 - **Manual Control**: Independently raise or lower the left headlight, right headlight, or both headlights directly from the app.

@@ -4,6 +4,9 @@
 
 This directory contains the controller application for the OpenWink module system. The app communicates with the Wink Module over Bluetooth Low Energy, providing a modern control center for Miata pop-up headlight commands, custom animations, module settings, OTA firmware updates, and system diagnostics.
 
+[![App Store](https://img.shields.io/badge/App_Store-0D96F6?style=for-the-badge&logo=app-store&logoColor=white)](https://apps.apple.com/app/id6841195534)
+[![Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink)
+
 [![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)](https://reactnative.dev/)
 [![Expo](https://img.shields.io/badge/expo-1C1E24?style=for-the-badge&logo=expo&logoColor=#D04A37)](https://docs.expo.dev/)
@@ -41,7 +44,7 @@ This React Native project is managed with Expo and EAS, allowing for faster iter
 
 ## Getting Started
 
-For broader project build instructions, pre-built application installation, and custom build artifact information, see the main [Build Guide](../docs/build/BUILD.md).
+To install the official release on your phone, download OpenWink directly from the [iOS App Store](https://apps.apple.com/app/id6841195534) or [Google Play](https://play.google.com/store/apps/details?id=com.seasaltsaige.openwink). For broader project build instructions and custom build artifact information, see the main [Build Guide](../docs/build/BUILD.md).
 
 ### Creating a development artifact
 Due to the fact that this project utilizes native components, such as WiFi and BLE, Expo Go can not be used, and a development build must be created.
