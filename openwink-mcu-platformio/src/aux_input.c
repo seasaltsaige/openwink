@@ -8,6 +8,7 @@
 
 #include "aux_input.h"
 #include "ble/debugger/ble_debugger.h"
+#include "ble/ota_handler.h"
 #include "command_output.h"
 #include "custom_command_output.h"
 #include "sleep_handler.h"
@@ -245,6 +246,11 @@ void delete_aux(aux_side_t side) {
 
 static void process_aux_side(aux_side_t side, gpio_num_t pin, aux_button_state_t* btn_state) {
     volatile uint8_t* wake_pending = (side == ONE) ? &aux_one_wake_pending : &aux_two_wake_pending;
+    if (is_ota_in_progress()) {
+        *wake_pending = 0;
+        btn_state->state = (uint8_t)gpio_get_level(pin);
+        return;
+    }
     int64_t* last_edge_us = (side == ONE) ? &aux_one_last_edge_us : &aux_two_last_edge_us;
     uint8_t level = (uint8_t)gpio_get_level(pin);
     uint8_t effective_level = level;

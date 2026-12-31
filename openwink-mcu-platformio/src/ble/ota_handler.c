@@ -95,7 +95,9 @@ void init_ota() {
             fw_version_bytes[2] = (uint8_t)(pat & 0xFF);
         }
     }
+}
 
+void ota_mark_app_valid() {
     esp_ota_mark_app_valid_cancel_rollback();
 }
 

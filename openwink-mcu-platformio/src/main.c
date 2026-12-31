@@ -92,6 +92,7 @@ void app_main() {
 
     // finally start advertising self
     begin_advertising();
+    ota_mark_app_valid();
 
     xTaskCreate(sleep_task, "SLEEP_TASK", 4096, NULL, tskIDLE_PRIORITY + 1, NULL);
 

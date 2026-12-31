@@ -32,6 +32,7 @@ extern "C" {
 #endif
 
 void init_ota();
+void ota_mark_app_valid();
 void get_firmware_version_bytes(uint8_t out[FIRMWARE_VERSION_BYTES_LEN]);
 uint8_t get_ota_status();
 uint8_t get_ota_progress();

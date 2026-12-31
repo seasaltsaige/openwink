@@ -6,6 +6,7 @@
 #include <freertos/FreeRTOS.h>
 
 #include "ble/debugger/ble_debugger.h"
+#include "ble/ota_handler.h"
 #include "button_input.h"
 #include "command_output.h"
 #include "custom_command_output.h"
@@ -136,6 +137,16 @@ void input_read_task(void* args) {
     }
 
     for (;;) {
+        if (is_ota_in_progress()) {
+            input_state.button_state = (uint8_t)gpio_get_level(BUTTON_INPUT);
+            press_counter = 0;
+            check_debounce = 0;
+            debounce_occurred = 0;
+            button_input_busy = 0;
+            vTaskDelay(pdMS_TO_TICKS(20));
+            continue;
+        }
+
         uint8_t level = gpio_get_level(BUTTON_INPUT);
         uint8_t custom_enabled = get_custom_button_status();
         uint16_t seq_timeout_ms = custom_enabled ? get_custom_button_delay() : NON_CUSTOM_BUTTON_DELAY_MS;

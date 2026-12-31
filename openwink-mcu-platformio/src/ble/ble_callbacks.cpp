@@ -64,7 +64,7 @@ void AdvertisingCallbacks::onStopped(NimBLEExtAdvertising* pAdv, int reason, uin
 }
 
 void HeadlightCommandCallbacks::onWrite(NimBLECharacteristic* pCharacteristic, NimBLEConnInfo& connInfo) {
-    if (get_auth_state() != AUTH_ESTABLISHED)
+    if (get_auth_state() != AUTH_ESTABLISHED || is_ota_in_progress())
         return;
 
     if (get_custom_command_executing())
@@ -95,7 +95,7 @@ void HeadlightStatusCallbacks::onSubscribe(NimBLECharacteristic* pCharacteristic
 }
 
 void CustomCommandCallbacks::onWrite(NimBLECharacteristic* pCharacteristic, NimBLEConnInfo& connInfo) {
-    if (get_auth_state() != AUTH_ESTABLISHED)
+    if (get_auth_state() != AUTH_ESTABLISHED || is_ota_in_progress())
         return;
 
     NimBLEAttValue d = pCharacteristic->getValue();
